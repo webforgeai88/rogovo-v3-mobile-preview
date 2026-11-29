@@ -1,0 +1,413 @@
+.chapter-banner, .chapter-spread {
+  background: #fff;
+  color: #292722;
+}
+
+.chapter-banner {
+  min-height: 82svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+  padding: 70px 7%;
+}
+
+.chapter-banner h2, .chapter-copy h2 {
+  margin: 0;
+  font: 500 clamp(44px, 6.2vw, 92px)/.98 Cormorant, Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.chapter-banner h2 { max-width: 940px; text-wrap: balance; }
+.chapter-number strong { display: block; font-size: 2em; font-weight: 500; }
+.chapter-number p { margin: 0; color: #515447; }
+.chapter-number span { margin-left: 20px; padding-left: 20px; border-left: 1px solid #babaae; }
+
+.chapter-spread {
+  min-height: 86svh;
+  display: grid;
+  grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+  align-items: center;
+  border-top: 1px solid #e9e7e0;
+}
+
+.chapter-spread > img {
+  display: block;
+  width: 100%;
+  height: 86svh;
+  object-fit: cover;
+}
+
+.chapter-spread > .chapter-field-photo {
+  filter: saturate(.66) contrast(.92);
+}
+
+.chapter-copy { padding: 45px 13% 45px 11%; }
+.chapter-copy h2 { font-size: clamp(42px, 4.6vw, 72px); }
+.chapter-copy p { font-size: clamp(15px, 1.25vw, 19px); line-height: 1.55; }
+.chapter-copy .chapter-note { font: 400 clamp(19px, 1.7vw, 26px)/1.4 "Bad Script", cursive; }
+.chapter-book .chapter-copy h2 + p {
+  margin-block-start: var(--story-description-gap, 24px);
+}
+
+.chapter-book .chapter-copy p + .chapter-note {
+  margin-block-start: var(--story-note-gap, 24px);
+}
+
+.chapter-product { grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); }
+.chapter-product > img { grid-column: 2; grid-row: 1; height: min(75svh, 700px); padding: 4%; object-fit: contain; }
+.chapter-product .chapter-copy { grid-column: 1; grid-row: 1; padding-left: 17%; }
+.chapter-copy .chapter-category { color: #62674f; font-size: 14px; }
+.chapter-copy .shop-banner-action { color: #3f4036; border-color: #88877b; font-size: 17px; }
+
+/* Keep the pasture closer to the softer tones of the hay photograph. */
+.chapter-hero.coat-hero::before {
+  filter: saturate(.76) brightness(.94);
+}
+
+@media (width > 720px) {
+  .chapter-hero.coat-hero {
+    --photo-inset: 4%;
+    container-type: inline-size;
+    min-height: 0;
+    height: min(100svh, 56.2vw);
+  }
+
+  .chapter-hero .coat-logo {
+    top: min(2.05cqw, 3.3svh);
+    left: var(--photo-inset);
+    width: min(13.5cqw, 22svh);
+    height: min(7.8cqw, 12.7svh);
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .chapter-hero .hero-contacts {
+    top: min(2.5cqw, 4svh);
+    right: var(--photo-inset);
+    font-size: min(1.8cqw, 3.4svh);
+  }
+
+  .chapter-hero.coat-hero::before {
+    inset: 0;
+    mask-image: none;
+    background:
+      radial-gradient(ellipse 35% 20% at 50% 24%, #10170e80, transparent),
+      linear-gradient(180deg, #10170e9e, #10170e4a 23%, transparent 48%),
+      radial-gradient(ellipse 48% 25% at 50% 85%, #10170e9c, transparent),
+      url(assets/chapter-pasture.jpg) center 52% / cover no-repeat;
+  }
+
+  .chapter-hero .pasture-hero-copy { position: static; padding: 0; }
+
+  .chapter-hero .pasture-hero-copy h1 {
+    position: absolute;
+    top: calc(16% + min(.7cqw, 1.1svh));
+    inset-inline: 18%;
+    margin-inline: auto;
+    text-align: center;
+    max-width: 29.5ch;
+    font-size: min(3.35cqw, 5.55svh);
+    line-height: 1.02;
+    text-wrap: balance;
+    text-shadow: 0 2px 12px #171e13;
+  }
+
+  .chapter-hero .pasture-hero-note {
+    position: absolute;
+    bottom: 6%;
+    inset-inline: 9%;
+    max-width: 46ch;
+    margin: 0 auto;
+    text-align: center;
+    font-size: min(1.55cqw, 2.65svh);
+    text-shadow: 0 1px 5px #12180e, 0 1px 2px #12180e;
+  }
+}
+
+@media (max-width: 720px) {
+  .chapter-hero.coat-hero { --hero-image-height: 56.185vw; }
+  .chapter-hero .coat-logo { width: clamp(142px, 26vw, 168px); }
+  .chapter-hero .pasture-hero-copy { align-items: center; text-align: center; }
+  .chapter-hero.coat-hero::before {
+    background:
+      linear-gradient(180deg, #181e1680, transparent 30%, transparent 82%, var(--graphite-panel)),
+      url(assets/chapter-pasture.jpg) center 52% / cover no-repeat;
+  }
+  .chapter-banner { min-height: 59svh; }
+  .chapter-spread { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .chapter-spread > img { height: auto; aspect-ratio: 4 / 3; }
+  .chapter-product > img { max-height: 48svh; padding: 0 5%; }
+  .chapter-copy, .chapter-product .chapter-copy { padding: 23px 7% 42px; }
+  .chapter-number span { display: block; margin: 6px 0 0; padding: 0; border: 0; }
+}
+
+.chapter-frames .chapter-banner {
+  min-height: 100svh;
+}
+
+@media (min-width: 721px) {
+  .chapter-frames .chapter-spread > img {
+    height: 100svh;
+  }
+}
+
+.chapter-frames.sequence.is-cinematic {
+  height: 535svh;
+}
+
+.product-frames.sequence.is-cinematic { height: 607.5svh; }
+
+@media (max-width: 720px) {
+  .chapter-frames.sequence.is-mobile-cinematic {
+    height: auto;
+  }
+
+  .chapter-frames.sequence.is-mobile-cinematic::after {
+    height: 367.5svh;
+  }
+
+  .product-frames.sequence.is-mobile-cinematic::after { height: 428.75svh; }
+}
+.chapter-story .chapter-copy {
+  --breed-title: clamp(36px, 3.5vw, 56px);
+  --breed-description: clamp(15px, 1.25vw, 19px);
+  display: grid;
+  gap: clamp(12px, 2svh, 20px);
+  align-content: start;
+}
+
+.chapter-story .chapter-copy h2 { font-size: var(--breed-title); }
+.chapter-book .chapter-story .chapter-copy h2 + p {
+  margin: 0;
+  font-size: var(--breed-description);
+}
+.chapter-book .chapter-story .chapter-copy p + .chapter-note { margin: 0; }
+
+.chapter-frames.is-cinematic .chapter-story .chapter-copy {
+  grid-template-rows: calc(var(--breed-title) * 2) calc(var(--breed-description) * 7.75) auto;
+}
+
+@media (min-width: 721px) {
+  .chapter-frames.is-cinematic .chapter-story .chapter-copy {
+    align-self: start;
+    padding-block-start: clamp(92px, 24svh, 250px);
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1100px) {
+  .chapter-frames.is-cinematic .chapter-story .chapter-copy {
+    grid-template-rows: calc(var(--breed-title) * 2) calc(var(--breed-description) * 9.3) auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .chapter-frames.is-cinematic .chapter-story { align-content: start; }
+  .chapter-frames.is-cinematic .chapter-story .chapter-copy {
+    grid-template-rows: calc(var(--breed-title) * 1.1) calc(var(--breed-description) * 7.75) auto;
+  }
+  .chapter-story .chapter-copy { --breed-title: clamp(29px, 8.4vw, 39px); }
+}
+
+#kalmyk img,
+#angus img,
+#breed-result img {
+  filter: saturate(.78) sepia(.07) brightness(.93);
+}
+
+.chapter-loader-photo img {
+  object-position: 45% center;
+  filter: brightness(1.14) contrast(.94) saturate(.88);
+}
+
+.chapter-loader-photo::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34%;
+  background: linear-gradient(to bottom, rgba(237, 244, 249, .48), rgba(237, 244, 249, .23) 50%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.chapter-story-photo {
+  position: relative;
+  margin: 0;
+}
+
+.chapter-story-photo img {
+  display: block;
+  width: 100%;
+  height: min(86svh, 940px);
+  object-fit: cover;
+}
+
+.chapter-story-photo figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 9px;
+  background: #242420dc;
+  color: #fff;
+  font: 12px/1.4 Arial, sans-serif;
+}
+
+@media (min-width: 721px) {
+  .chapter-frames.is-cinematic .chapter-story-photo img { height: 100svh; }
+}
+
+@media (max-width: 720px) {
+  .chapter-story-photo img { height: auto; aspect-ratio: 4 / 3; }
+}
+
+/* Reveal the river behind the final frame of the farm chapter. */
+.chapter-book:has(.chapter-frames.is-cinematic) {
+  position: relative;
+  z-index: 2;
+}
+
+.chapter-book:has(.chapter-frames.is-cinematic) + .origin {
+  margin-top: -100svh;
+}
+
+.chapter-book:has(.chapter-frames.is-cinematic) + .origin::after {
+  content: "";
+  display: block;
+  height: 170svh;
+}
+
+.origin .origin-panel {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  grid-template-rows: 1fr;
+  place-items: center;
+  isolation: isolate;
+}
+
+.chapter-book:has(.chapter-frames.is-cinematic) + .origin .origin-panel {
+  position: sticky;
+  top: 0;
+}
+
+.origin .origin-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.origin .origin-art {
+  background: url(assets/origin-flight-clear.jpg) center / cover no-repeat;
+  filter: none;
+}
+
+.origin .origin-art::before,
+.origin .origin-art::after {
+  content: none;
+}
+
+.origin .origin-copy {
+  width: 100%;
+  padding: clamp(36px, 7svh, 88px) 7%;
+  color: #fff;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #151b14b0, #151b1455 48%, transparent 72%);
+  text-shadow: 0 2px 9px #151b14;
+}
+
+.origin .origin-copy h2,
+.origin .origin-copy .origin-note {
+  color: inherit;
+}
+
+.product-frames .chapter-product > img {
+  justify-self: center;
+  align-self: center;
+  width: min(84%, 600px);
+  height: min(57svh, 530px);
+  padding: 0;
+}
+
+.product-frames .chapter-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: clamp(12px, 2svh, 22px);
+  padding-block: clamp(28px, 7svh, 72px) clamp(25px, 5svh, 55px);
+}
+
+.product-frames .chapter-copy h2 { font-size: clamp(38px, 4.2vw, 67px); }
+.product-frames .chapter-copy .shop-banner-action { margin-top: auto; padding-top: 12px; }
+.catalogue-nutrition {
+  border-top: 1px solid #d9d5ce;
+  padding-top: 10px;
+}
+
+.chapter-copy .catalogue-macros {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 22px;
+  font-size: 15px;
+}
+
+.chapter-copy .catalogue-nutrition-note {
+  margin-top: 4px;
+  color: #605d52;
+  font-size: 12px;
+}
+
+.catalogue-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: #605d52;
+  font-size: 12px;
+}
+
+.catalogue-marks img { display: block; border-radius: 50%; }
+
+@media (max-width: 720px) {
+  .product-frames .chapter-product > img { height: min(31svh, 270px); margin: 22px 0 0; }
+  .product-frames .chapter-copy { flex: 1; padding-block: 18px 26px; }
+  .product-frames .chapter-copy .shop-banner-action { margin-top: auto; }
+}
+
+@media (min-width: 900px) and (min-height: 660px) {
+  .product-frames .chapter-copy {
+    --catalogue-title-size: clamp(34px, 3.5vw, 57px);
+    --catalogue-description-size: clamp(15px, 1.25vw, 19px);
+    --catalogue-note-size: clamp(18px, 1.55vw, 24px);
+    display: grid;
+    grid-template-rows:
+      22px
+      calc(2 * var(--catalogue-title-size))
+      calc(6.2 * var(--catalogue-description-size))
+      calc(4.2 * var(--catalogue-note-size))
+      auto
+      minmax(0, 1fr);
+    align-items: start;
+    justify-items: start;
+    gap: clamp(10px, 1.8svh, 17px);
+    padding-block: clamp(24px, 4svh, 48px) clamp(22px, 4svh, 45px);
+  }
+
+  .product-frames .chapter-copy h2 { font-size: var(--catalogue-title-size); }
+  .product-frames .chapter-copy h2 + p { font-size: var(--catalogue-description-size); }
+  .product-frames .chapter-copy .chapter-note {
+    margin-block-start: clamp(15px, 2.5svh, 24px);
+    font-size: var(--catalogue-note-size);
+  }
+
+  .product-frames .chapter-copy .shop-banner-action {
+    align-self: end;
+    margin: 0;
+    padding-top: 0;
+  }
+}
+
