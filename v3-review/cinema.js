@@ -1,9 +1,9 @@
 const sequences = [...document.querySelectorAll('.sequence')].map(sequence => {
   const stage = sequence.querySelector('.stage');
-  return { sequence, stage, scenes: [...stage.querySelectorAll('.scene')] };
+  const scenes = [...stage.querySelectorAll('.scene')];
+  return { sequence, stage, scenes, selectionIndex: scenes.findIndex(scene => scene.classList.contains('chapter-selection')) };
 });
-const cinema = matchMedia('(min-width: 900px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)');
-const mobileCinema = matchMedia('(max-width: 720px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
+const cinema = matchMedia('(min-width: 1100px) and (min-height: 660px) and (min-aspect-ratio: 6/5) and (max-aspect-ratio: 47/20) and (prefers-reduced-motion: no-preference)');
 let frame = 0;
 
 function ease(value) {
@@ -11,26 +11,83 @@ function ease(value) {
   return t * t * (3 - 2 * t);
 }
 
+const flight = document.querySelector('#origin');
+const flightPanel = flight?.querySelector('.origin-panel');
+const precedingChapter = document.querySelector('#farm-chapter');
+
+function paintFlight() {
+  if (!flightPanel) return;
+  const travel = flight.offsetHeight - flightPanel.offsetHeight;
+  const animated = cinema.matches && travel > 0;
+  flight.classList.toggle('flight-cinematic', animated);
+  if (!animated) return;
+
+  const flightTop = flight.getBoundingClientRect().top;
+  const chapterBottom = precedingChapter?.getBoundingClientRect().bottom ?? flightTop;
+  const overlap = Math.max(0, chapterBottom - flightTop);
+  const progress = Math.max(0, Math.min(1, (-flightTop - overlap) / Math.max(1, travel - overlap)));
+  const transition = (progress - .32) / .18;
+  const first = 1 - ease(transition * 2);
+  const second = ease(transition * 2 - 1);
+  flight.style.setProperty('--flight-first', first);
+  flight.style.setProperty('--flight-second', second);
+}
+
 function paint() {
   frame = 0;
-  if (!cinema.matches && !mobileCinema.matches) return;
+  paintFlight();
+  if (!cinema.matches) return;
   for (const sequence of sequences) paintSequence(sequence);
 }
 
-function paintSequence({ sequence, stage, scenes }) {
+function paintSequence({ sequence, stage, scenes, selectionIndex }) {
   const bounds = sequence.getBoundingClientRect();
   const travel = Math.max(1, bounds.height - stage.clientHeight);
-  const stickyTop = mobileCinema.matches ? Math.min(0, window.innerHeight - stage.clientHeight) : 0;
-  if (mobileCinema.matches) stage.style.setProperty('--mobile-sticky-top', `${stickyTop}px`);
-  const progress = Math.max(0, Math.min(1, (stickyTop - bounds.top) / travel));
+  const progress = Math.max(0, Math.min(1, (-bounds.top) / travel));
   if (sequence.classList.contains('chapter-frames')) {
     const position = progress * scenes.length;
-    const active = Math.min(scenes.length - 1, Math.floor(position + 0.05));
+    const chapterPosition = position + .05;
+    const active = Math.min(scenes.length - 1, Math.floor(chapterPosition));
+    const slideProgress = (chapterPosition - (selectionIndex - .42)) / .42;
+    const slidingIn = selectionIndex > 0 && slideProgress > 0 && chapterPosition < selectionIndex;
+
+    const sceneProgress = chapterPosition - active;
+    // Fade content on the active white panel, then switch panels at zero opacity.
+    let enter = active === 0 ? 1 : ease(sceneProgress / .09);
+    let leave = active === scenes.length - 1 ? 1 : ease((1 - sceneProgress) / .09);
+
+    if (sequence.parentElement === precedingChapter) {
+      if (active === 0) {
+        enter = ease(position / .18);
+        leave = ease((.90 - sceneProgress) / .20);
+      } else if (active === 1) {
+        enter = ease((sceneProgress - .04) / .20);
+      }
+    }
+
+    if (selectionIndex > 0) {
+      if (active === selectionIndex - 1) leave = 1;
+      if (active === selectionIndex) enter = ease((sceneProgress - .03) / .22);
+      const slideOffset = ease(slideProgress) * 100;
+      scenes[selectionIndex - 1].style.transform = slidingIn ? `translateY(-${slideOffset}%)` : '';
+      scenes[selectionIndex].style.transform = slidingIn ? `translateY(${100 - slideOffset}%)` : '';
+    }
 
     scenes.forEach((scene, index) => {
-      const lead = index === scenes.length - 1 ? 0.15 : 0.35;
-      scene.style.opacity = index === 0 ? 1 : ease((position - index + lead) / 0.6);
-      scene.inert = index !== active;
+      const current = index === active;
+      const incoming = slidingIn && index === selectionIndex;
+      scene.style.opacity = current || incoming ? 1 : 0;
+      const grazingFrame = scene.classList.contains('grazing-frame');
+      const reveal = grazingFrame ? ease((sceneProgress - .07) / .24) : enter;
+      scene.style.setProperty('--chapter-content-opacity', current ? reveal * leave : 0);
+      if (grazingFrame) {
+        scene.style.setProperty('--grazing-copy-offset', `${(1 - reveal) * 18}px`);
+      }
+      if (scene.id === 'breed-result') {
+        const bannerProgress = current ? ease((sceneProgress - .27) / .37) : 0;
+        scene.style.setProperty('--calf-banner-offset', `${(1 - bannerProgress) * 100}%`);
+      }
+      scene.inert = !current;
     });
     return;
   }
@@ -64,18 +121,18 @@ function paintSequence({ sequence, stage, scenes }) {
 }
 
 function schedulePaint() {
-  if ((cinema.matches || mobileCinema.matches) && !frame) frame = requestAnimationFrame(paint);
+  if (cinema.matches && !frame) frame = requestAnimationFrame(paint);
 }
 
 function updateMode() {
   for (const { sequence } of sequences) {
-    sequence.classList.toggle('is-cinematic', cinema.matches || mobileCinema.matches);
-    sequence.classList.toggle('is-mobile-cinematic', mobileCinema.matches);
+    sequence.classList.toggle('is-cinematic', cinema.matches);
   }
-  if (cinema.matches || mobileCinema.matches) {
+  if (cinema.matches) {
     paint();
     return;
   }
+  paintFlight();
   for (const { scenes } of sequences) {
     for (const scene of scenes) {
       scene.removeAttribute('style');
@@ -85,7 +142,6 @@ function updateMode() {
 }
 
 cinema.addEventListener('change', updateMode);
-mobileCinema.addEventListener('change', updateMode);
 window.addEventListener('scroll', schedulePaint, { passive: true });
 window.addEventListener('resize', schedulePaint);
 updateMode();

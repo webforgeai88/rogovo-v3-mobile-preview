@@ -1,235 +1,251 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Рогово — экоферма</title>
+  <title>Рогово — первый экран и подход</title>
   <link rel="preload" as="image" href="assets/chapter-pasture.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=graphite-09">
+  <link rel="stylesheet" href="style.css?v=graphite-11">
   <link rel="stylesheet" href="hero-v4.css">
   <link rel="stylesheet" href="limestone-edition.css?v=graphite-09">
-  <link rel="stylesheet" href="chapters.css?v=35">
-  <script src="cinema.js?v=6" defer></script>
+  <link rel="stylesheet" href="chapters.css?v=191">
+  <style>
+    #hero-claim-details, .meat-portrait-claims { fill: #fff; }
+  </style>
+  <script src="cinema.js?v=16" defer></script>
 </head>
 <body>
   <main>
     <section class="coat-hero chapter-hero" aria-labelledby="hero-title">
-      <img class="coat-logo" src="assets/hero-logo-light.png" alt="Рогово — экоферма">
-      <a class="shop-banner-action hero-contacts" href="#contacts">Контакты</a>
+      <img class="coat-logo coat-logo-round" src="assets/rogovo-logo-round.jpg" alt="Рогово — экоферма">
+      <nav class="hero-nav" aria-label="Основное меню">
+        <a href="#farm-chapter">О ферме</a>
+        <a href="#products">Наши продукты</a>
+        <a href="#contacts">Где нас найти</a>
+      </nav>
       <div class="pasture-hero-copy">
-        <h1 id="hero-title">Мы выращиваем органическую говядину травяного откорма с уникальным вкусом.</h1>
-        <p class="pasture-hero-note">Там, где чувствуешь запах травы, вкус чистой холодной воды и нотки дикой природы в каждом кусочке.</p>
+        <h1 id="hero-title">
+          <span class="pasture-hero-headline">Премиальная говядина<br>без компромиссов.</span>
+          <span class="pasture-hero-details">Полноценный травяной откорм.<br>Без ускорителей роста.<br>Свободный выпас.</span>
+        </h1>
+        <p class="pasture-hero-note">
+          <em class="pasture-hero-description">Там, где ощущаешь нотки дикой природы в каждом кусочке.</em>
+        </p>
+        <div class="product-claims product-claims-art">
+          <img style="filter: url(#claim-white-centers)" src="assets/green-eco-badges-small.png" width="2172" height="724" alt="">
+          <svg class="product-claims-lettering" viewBox="0 0 2172 724" role="img" aria-label="Био, Органик, Без ГМО">
+            <defs>
+              <filter id="claim-white-centers" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="
+                  0 0 .40 0 .64
+                  0 0 .40 0 .64
+                  0 0 .40 0 .64
+                  0 0 14 0 -8.4" result="whiteCenters"/>
+                <feComposite in="whiteCenters" in2="SourceAlpha" operator="in" result="maskedCenters"/>
+                <feMerge>
+                  <feMergeNode in="SourceGraphic"/>
+                  <feMergeNode in="maskedCenters"/>
+                </feMerge>
+              </filter>
+              <linearGradient id="claim-ribbon-color" x1="0" x2="1">
+                <stop offset="0" stop-color="#224406" stop-opacity="0"/>
+                <stop offset=".27" stop-color="#173504" stop-opacity=".52"/>
+                <stop offset=".58" stop-color="#173504" stop-opacity=".55"/>
+                <stop offset=".94" stop-color="#93c71a" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#93c71a" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="claim-ribbon-feather">
+                <stop offset=".45" stop-color="white"/>
+                <stop offset="1" stop-color="white" stop-opacity="0"/>
+              </radialGradient>
+              <mask id="claim-ribbon-mask">
+                <ellipse cx="362" cy="401" rx="362" ry="104" fill="url(#claim-ribbon-feather)" transform="rotate(-4 362 401)"/>
+              </mask>
+              <rect id="claim-ribbon-tone" x="0" y="285" width="724" height="225" fill="url(#claim-ribbon-color)" mask="url(#claim-ribbon-mask)"/>
+              <path id="claim-rim-arc" d="M80 320 A282 282 0 0 1 498 122 M124 525 A282 282 0 0 0 612 487"/>
+              <linearGradient id="claim-rim-bevel" x1="100" y1="90" x2="560" y2="645" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#d2f54c"/>
+                <stop offset=".42" stop-color="#a4d62b"/>
+                <stop offset="1" stop-color="#79b319"/>
+              </linearGradient>
+              <g id="claim-two-tone-rim" fill="none" stroke-linecap="round">
+                <use href="#claim-rim-arc" stroke="#21570e" stroke-width="32"/>
+                <g transform="translate(357 368) scale(1.023) translate(-357 -368)">
+                  <use href="#claim-rim-arc" stroke="#376b0d" stroke-width="21"/>
+                  <use href="#claim-rim-arc" stroke="url(#claim-rim-bevel)" stroke-width="13"/>
+                  <use href="#claim-rim-arc" stroke="#d8f66a" stroke-opacity=".75" stroke-width="4" transform="translate(357 368) scale(1.012) translate(-357 -368)"/>
+                </g>
+              </g>
+              <path id="claim-organic-curve" d="M772 475 C876 494 984 452 1086 433 C1190 414 1298 416 1397 433"/>
+            </defs>
+            <g id="hero-claim-details">
+              <use href="#claim-two-tone-rim"/>
+              <use href="#claim-two-tone-rim" x="724"/>
+              <use href="#claim-two-tone-rim" x="1448"/>
+              <use href="#claim-ribbon-tone"/>
+              <use href="#claim-ribbon-tone" x="724"/>
+              <use href="#claim-ribbon-tone" x="1448"/>
+              <text class="claim-bio-word" x="362" y="450" transform="rotate(-4 362 450)">Био</text>
+              <text><textPath href="#claim-organic-curve" startOffset="50%">Органик</textPath></text>
+              <text x="1810" y="440" transform="rotate(-4 1810 440)">Без ГМО</text>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
     <section class="chapter-book" id="farm-chapter" aria-label="Подход Рогово">
       <div class="sequence chapter-frames">
         <div class="stage">
           <section class="scene chapter-banner" aria-labelledby="approach">
-            <h2 id="approach">Хорошее мясо начинается с травы</h2>
+            <h2 id="approach">Хорошее мясо начинается<br> с того что едят животные</h2>
           </section>
-          <article class="scene chapter-spread chapter-story" id="farm-hay">
-            <img src="assets/chapter-hay-muted.jpg" alt="Рулон сена на поле фермы" loading="lazy">
+          <section class="scene chapter-banner" aria-labelledby="grass-fed-intro">
+            <h2 id="grass-fed-intro">Наша говядина начинается<br> с травяного откорма</h2>
+          </section>
+          <article class="scene chapter-spread farm-hay" id="farm-hay" aria-labelledby="farm-hay-title">
+            <div class="farm-hay-photo">
+              <img src="assets/chapter-hay-muted.jpg" alt="Рулон сена на поле фермы" width="1536" height="1024" loading="lazy">
+            </div>
             <div class="chapter-copy">
-              <h2>Чистые луга</h2>
-              <p>Всё начинается с того, что даёт сама природа. Чистые луговые травы становятся основой естественного питания животных.</p>
-              <p class="chapter-note">Чистые луга. Верховья Волги.</p>
+              <p class="farm-hay-kicker">Основа корма наших животных</p>
+              <div class="spread-editorial">
+                <h2 id="farm-hay-title">Травяной откорм</h2>
+                <div class="spread-body">
+                  <p>Опираясь на органический подход, травяной откорм и бережное отношение к силам природы, мы сами выращиваем смеси однолетних и многолетних трав на лугах Верховья Волги.</p>
+                </div>
+                <p class="spread-accent"><span>Это как раз то, что даёт тот самый чистый и «дикий» вкус мяса с многообразным травяным послевкусием.</span></p>
+              </div>
+              <p class="farm-hay-distance">Отсутствие грязных производств в радиусе 150 км</p>
             </div>
           </article>
+          <section class="scene chapter-banner chapter-selection" aria-labelledby="farm-selection-title">
+            <h2 id="farm-selection-title">Наша селекция вкуса</h2>
+            <div class="selection-copy">
+              <p>Мы сознательно выбрали для разведения две породы — калмыцкую и абердин-ангусскую.</p>
+              <p>Это не случайное сочетание, а осознанная стратегия, чтобы в одном кусочке сочетались разные грани вкуса премиальной говядины.</p>
+            </div>
+          </section>
           <article class="scene chapter-spread chapter-story" id="kalmyk">
-            <img src="assets/chapter-kalmyk-portrait.jpg" alt="Калмыцкая корова на летнем пастбище Рогово" loading="lazy">
+            <img src="assets/chapter-kalmyk-portrait.jpg" alt="Калмыцкая корова на летнем пастбище Рогово" width="1800" height="1012" loading="lazy">
             <div class="chapter-copy">
-              <h2>Калмыцкая</h2>
-              <p>Калмыцкие коровы привыкли к открытым пастбищам и суровым зимам. Они составляют основу нашего стада.</p>
-              <p class="chapter-note">Степная выносливость.</p>
+              <p class="breed-kicker">Природный источник вкуса</p>
+              <div class="spread-editorial">
+                <h2>Калмыцкая порода</h2>
+                <div class="spread-body">
+                  <p>Калмыцкие коровы — настоящие дети суровой степи: они легко переносят перепады температур, ветры и скудные в иные периоды пастбища. Их главная особенность — высочайший природный иммунитет и неприхотливость: животные редко болеют и не нуждаются в избыточной ветеринарной поддержке.</p>
+                  <p>На свободном выпасе они нагуливают плотную мышечную ткань на разнотравье. В результате получается говядина с выразительным, насыщенным «диким» вкусом, который ценят за глубину и характер.</p>
+                </div>
+                <p class="spread-accent"><span>Добавляют в селекцию выразительные глубокие нотки «дикого» вкуса мяса с многообразным травяным послевкусием.</span></p>
+              </div>
+              <p class="breed-caption">Сила степи, высочайший иммунитет и чистый характер вкуса мяса.</p>
             </div>
           </article>
           <article class="scene chapter-spread chapter-story" id="angus">
             <figure class="chapter-story-photo">
-              <img src="assets/chapter-angus-meadow.jpg" alt="Иллюстрация чёрного абердин-ангусского быка в профиль" loading="lazy">
-              <figcaption>Иллюстрация породы</figcaption>
+              <img src="assets/chapter-angus-meadow.jpg" alt="Иллюстрация чёрного абердин-ангусского быка в профиль" width="1343" height="1171" loading="lazy">
             </figure>
             <div class="chapter-copy">
-              <h2>Абердин-ангусская</h2>
-              <p>Мы выбрали ангусов, потому что при разведении этой породы особое внимание уделяют мраморности — одному из качеств, от которых зависит сочность мяса.</p>
-              <p class="chapter-note">Выбор ради сочности.</p>
+              <p class="breed-kicker">Природный источник вкуса</p>
+              <div class="spread-editorial">
+                <h2><span>Абердин-ангусская</span> порода</h2>
+                <div class="spread-body">
+                  <p>Абердин-ангусы известны спокойным темпераментом и способностью формировать тонкую мраморную сетку жира даже при травяном откорме.</p>
+                  <p>Благодаря низкой склонности к стрессу и стабильной кондиции мы получаем предсказуемо высокое качество: мясо отличается особой нежностью, сочностью и сбалансированным вкусом. Именно из него получаются стейки, которые ценят за деликатность и мягкость.</p>
+                </div>
+                <p class="spread-accent"><span>Порода добавляет в селекцию нежность, лёгкую мраморную сетку, сочность и сбалансированный вкус.</span></p>
+              </div>
+              <p class="breed-caption">Сочность, мраморная сетка</p>
             </div>
           </article>
-          <article class="scene chapter-spread chapter-story" id="breed-result">
-            <figure class="chapter-story-photo">
-              <img src="assets/chapter-crossbred-calf-meadow.jpg" alt="Иллюстрация помесного телёнка: чёрная шерсть с коричневым отливом по нижней части корпуса" loading="lazy">
-              <figcaption>Иллюстрация по описанию фермы</figcaption>
+          <article class="scene calf-chapter" id="breed-result">
+            <figure class="calf-photo">
+              <img src="assets/chapter-crossbred-calf-meadow.jpg" alt="Иллюстрация помесного телёнка: чёрная шерсть с коричневым отливом по нижней части корпуса" width="1448" height="1086" loading="lazy">
             </figure>
-            <div class="chapter-copy">
-              <h2>Что получилось</h2>
-              <p>Говядина стала сочнее и сохранила насыщенный вкус травяного откорма.</p>
-              <p class="chapter-note">Настоящий вкус начинается с породы.</p>
+            <div class="calf-banner chapter-banner chapter-selection">
+              <h2 id="calf-selection-title">Селекция вкуса</h2>
+              <div class="selection-copy">
+                <p>В помеси калмыцкой коровы и абердин-ангусского быка гармонично сочетаются качества обеих пород: <em>насыщенный вкус калмыцкой говядины и изысканная нежность, свойственная ангусу.</em></p>
+                <p>Крепкий иммунитет калмыцкой породы и способность ангуса набирать вес помогают животному расти здоровым в естественных условиях.</p>
+              </div>
             </div>
           </article>
-          <article class="scene chapter-spread chapter-story" id="pasture-care">
-            <div class="chapter-story-photo chapter-loader-photo">
-              <img src="assets/chapter-loader-soft-background.jpg" alt="Погрузчик с водителем у рулонов сена на ферме Рогово" loading="lazy">
-            </div>
-            <div class="chapter-copy">
-              <h2>От пастбища до стола</h2>
-              <p>Мы сами заготавливаем корм, выращиваем стадо и готовим продукты из нашей говядины. Так мы контролируем качество на каждом этапе.</p>
-              <p class="chapter-note">Качество можно гарантировать, только когда всё делаешь сам.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="origin" id="origin" aria-labelledby="origin-title">
-      <div class="origin-panel">
-        <div class="origin-frame">
-          <div class="origin-art" role="img" aria-label="Художественный вид с низкой высоты по спутниковому кадру Западной Двины у Рогово"></div>
-        </div>
-        <div class="origin-copy">
-          <h2 id="origin-title">РОГОВО</h2>
-          <p>Деревня среди лесов и лугов Тверской области. Здесь находится наша ферма, где стадо растёт на свободном выпасе.</p>
-          <p class="origin-note">И где производят только говядину и качественные продукты из нее.</p>
         </div>
       </div>
     </section>
     <section id="products" aria-label="Продукция Рогово">
       <div class="sequence chapter-frames product-frames">
         <div class="stage">
-          <section class="scene chapter-banner chapter-number" id="meat-chapter" aria-labelledby="meat-title">
-            <h2 id="meat-title"><strong>270</strong> дней травяного откорма</h2>
-            <p>Свободный выпас <span>Рост без ускорителей</span></p>
+          <section class="scene grazing-frame grazing-sunrise" id="meat-chapter" aria-labelledby="meat-title">
+            <img src="assets/720-sunrise.webp" alt="Рассвет над полем фермы" loading="lazy">
+            <h2 id="meat-title"><strong>720</strong> дней травяного откорма</h2>
           </section>
-          <article class="scene chapter-spread chapter-product" id="fillet">
-            <img src="assets/catalogue-fillet.png" alt="Два стейка из говяжьей вырезки" loading="lazy">
-            <div class="chapter-copy">
-              <p class="chapter-category">Говядина / Стейки</p>
-              <h2>Филе-миньон</h2>
-              <p>Нежный порционный стейк из вырезки. Подходит для сковороды и гриля.</p>
-              <p class="chapter-note">Для быстрого ужина.</p>
-              <div class="catalogue-nutrition">
-                <p class="catalogue-macros"><span>Белок <strong>≈ 22 г</strong></span><span>Жир <strong>≈ 6 г</strong></span></p>
-                <p class="catalogue-nutrition-note">На 100 г сырого мяса · справочный ориентир</p>
-                <div class="catalogue-marks">
-                  <img src="assets/catalogue-certificate-bio.png" alt="BIO" width="36" height="36">
-                  <img src="assets/catalogue-certificate-organic.png" alt="ORGANIC" width="36" height="36">
-                  <span>Знаки для согласования</span>
-                </div>
+          <div class="scene grazing-frame grazing-pasture">
+            <img src="assets/720-pasture-DSC09681.webp" alt="Стадо пасётся на траве у леса" loading="lazy">
+            <p class="grazing-facts"><span>Свободный выпас</span><span>Без гормонов роста</span><span>Без ГМО-кормов</span></p>
+          </div>
+          <div class="scene grazing-frame grazing-rainbow">
+            <img src="assets/720-rainbow.webp" alt="Радуга над полем с рулонами сена" loading="lazy">
+            <p>Мы создаём условия, в которых природа сама раскрывает лучшие качества породы.</p>
+          </div>
+          <section class="scene meat-portrait" aria-labelledby="meat-portrait-title">
+            <img src="assets/chapter-meat-271A5406.jpg" alt="Говяжий отруб на белом фоне" width="1400" height="1040" loading="lazy">
+            <h2 id="meat-portrait-title">Премиальная говядина <br>травяного откорма</h2>
+            <div class="meat-portrait-sidebar">
+              <button class="shop-banner-action meat-shop-action" type="button" disabled>Перейти в магазин <span aria-hidden="true">→</span></button>
+              <svg class="meat-portrait-claims" viewBox="0 0 724 2172" role="img" aria-label="Био, Органик, Без ГМО">
+                <defs>
+                  <g id="meat-claim-artwork">
+                    <image filter="url(#claim-white-centers)" href="assets/green-eco-badges-small.png" width="2172" height="724"/>
+                    <use href="#hero-claim-details"/>
+                  </g>
+                </defs>
+                <svg width="724" height="724" viewBox="0 0 724 724"><use href="#meat-claim-artwork"/></svg>
+                <svg y="724" width="724" height="724" viewBox="724 0 724 724"><use href="#meat-claim-artwork"/></svg>
+                <svg y="1448" width="724" height="724" viewBox="1448 0 724 724"><use href="#meat-claim-artwork"/></svg>
+              </svg>
+              <div class="beef-passport-seals">
+                <figure>
+                  <img src="assets/beef-passport-bio-seal-clear.png" alt="Печать BIO" width="307" height="307" loading="lazy">
+                  <figcaption>Сертификация<br>от 17.09.2025</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/beef-passport-organic-seal-clear.png" alt="Печать Organic" width="301" height="301" loading="lazy">
+                  <figcaption>Сертификация<br>от 17.09.2025</figcaption>
+                </figure>
               </div>
-              <button class="shop-banner-action" type="button" disabled>Перейти в магазин <span aria-hidden="true">→</span></button>
             </div>
-          </article>
-          <article class="scene chapter-spread chapter-product" id="eye-round">
-            <img src="assets/catalogue-eye-round.png" alt="Зачищенный глазной мускул" loading="lazy">
-            <div class="chapter-copy">
-              <p class="chapter-category">Говядина / Постные отрубы</p>
-              <h2>Глазной мускул</h2>
-              <p>Постный отруб из задней части. Запеките целиком и нарежьте тонкими ломтиками поперёк волокон.</p>
-              <p class="chapter-note">Для домашнего ростбифа.</p>
-              <div class="catalogue-nutrition">
-                <p class="catalogue-macros"><span>Белок <strong>≈ 23 г</strong></span><span>Жир <strong>≈ 2,5 г</strong></span></p>
-                <p class="catalogue-nutrition-note">На 100 г сырого мяса · справочный ориентир</p>
-                <div class="catalogue-marks">
-                  <img src="assets/catalogue-certificate-bio.png" alt="BIO" width="36" height="36">
-                  <img src="assets/catalogue-certificate-organic.png" alt="ORGANIC" width="36" height="36">
-                  <span>Знаки для согласования</span>
-                </div>
-              </div>
-              <button class="shop-banner-action" type="button" disabled>Перейти в магазин <span aria-hidden="true">→</span></button>
+          </section>
+          <section class="scene beef-passport" id="beef-passport" aria-labelledby="beef-passport-title">
+            <img class="beef-passport-brand" src="assets/chapter-beef-id.png" alt="Beef ID" width="410" height="195" loading="lazy">
+            <div class="beef-passport-copy">
+              <h2 id="beef-passport-title">Мы за то чтобы вы знали <br class="pdf-line-break">что вы покупаете</h2>
+              <p>По каждому отрубу мы предлагаем паспорт животного, в котором видна вся его родословная, история роста, все заболевания и все ветеринарные препараты которые к нему применялись.</p>
             </div>
-          </article>
-          <article class="scene chapter-spread chapter-product" id="shoulder">
-            <img src="assets/catalogue-shoulder.png" alt="Говяжья лопатка без кости" loading="lazy">
-            <div class="chapter-copy">
-              <p class="chapter-category">Говядина / Отрубы</p>
-              <h2>Лопатка без кости</h2>
-              <p>Подходит для рагу, гуляша и тушения с овощами. Можно готовить целиком или нарезать кубиками.</p>
-              <p class="chapter-note">Для семейного обеда.</p>
-              <div class="catalogue-nutrition">
-                <p class="catalogue-macros"><span>Белок <strong>≈ 21 г</strong></span><span>Жир <strong>≈ 6 г</strong></span></p>
-                <p class="catalogue-nutrition-note">На 100 г сырого мяса · справочный ориентир</p>
-                <div class="catalogue-marks">
-                  <img src="assets/catalogue-certificate-bio.png" alt="BIO" width="36" height="36">
-                  <img src="assets/catalogue-certificate-organic.png" alt="ORGANIC" width="36" height="36">
-                  <span>Знаки для согласования</span>
-                </div>
-              </div>
-              <button class="shop-banner-action" type="button" disabled>Перейти в магазин <span aria-hidden="true">→</span></button>
-            </div>
-          </article>
-          <article class="scene chapter-spread chapter-product" id="shank">
-            <img src="assets/catalogue-shank.png" alt="Говяжья голяшка без упаковки" loading="lazy">
-            <div class="chapter-copy">
-              <p class="chapter-category">Говядина / Отрубы</p>
-              <h2>Говяжья голяшка</h2>
-              <p>При медленном томлении мясо становится мягким, а коллаген соединительной ткани придаёт соусу густоту.</p>
-              <p class="chapter-note">Для блюд, которым нужно время.</p>
-              <div class="catalogue-nutrition">
-                <p class="catalogue-macros"><span>Белок <strong>≈ 22 г</strong></span><span>Жир <strong>≈ 4 г</strong></span></p>
-                <p class="catalogue-nutrition-note">На 100 г сырого мяса · справочный ориентир</p>
-                <div class="catalogue-marks">
-                  <img src="assets/catalogue-certificate-bio.png" alt="BIO" width="36" height="36">
-                  <img src="assets/catalogue-certificate-organic.png" alt="ORGANIC" width="36" height="36">
-                  <span>Знаки для согласования</span>
-                </div>
-              </div>
-              <button class="shop-banner-action" type="button" disabled>Перейти в магазин <span aria-hidden="true">→</span></button>
-            </div>
-          </article>
-          <article class="scene chapter-spread chapter-product" id="cheeks">
-            <img src="assets/catalogue-cheeks.png" alt="Говяжьи щёчки без упаковки" loading="lazy">
-            <div class="chapter-copy">
-              <p class="chapter-category">Говядина / Для томления</p>
-              <h2>Говяжьи щёчки</h2>
-              <p>При медленном томлении щёчки легко разделяются вилкой. Подавайте их целиком с густым соусом, в котором они томились.</p>
-              <p class="chapter-note">Для ужина, который стоит подождать.</p>
-              <div class="catalogue-nutrition">
-                <p class="catalogue-macros"><span>Белок <strong>≈ 17 г</strong></span><span>Жир <strong>≈ 14 г</strong></span></p>
-                <p class="catalogue-nutrition-note">На 100 г сырого мяса · справочный ориентир</p>
-                <div class="catalogue-marks">
-                  <img src="assets/catalogue-certificate-bio.png" alt="BIO" width="36" height="36">
-                  <img src="assets/catalogue-certificate-organic.png" alt="ORGANIC" width="36" height="36">
-                  <span>Знаки для согласования</span>
-                </div>
-              </div>
-              <button class="shop-banner-action" type="button" disabled>Перейти в магазин <span aria-hidden="true">→</span></button>
-            </div>
-          </article>
-          <article class="scene chapter-spread chapter-product" id="rib-cut">
-            <img src="assets/catalogue-rib-cut.png" alt="Кусок толстого края с видимыми прослойками жира" loading="lazy">
-            <div class="chapter-copy">
-              <p class="chapter-category">Говядина / Стейки</p>
-              <h2>Толстый край</h2>
-              <p>Отруб с жировыми прослойками для гриля или сковороды. При жарке жир подрумянивается и даёт насыщенный вкус.</p>
-              <p class="chapter-note">Для ужина на гриле.</p>
-              <div class="catalogue-nutrition">
-                <p class="catalogue-macros"><span>Белок <strong>≈ 20 г</strong></span><span>Жир <strong>≈ 17 г</strong></span></p>
-                <p class="catalogue-nutrition-note">На 100 г сырого мяса · справочный ориентир</p>
-                <div class="catalogue-marks">
-                  <img src="assets/catalogue-certificate-bio.png" alt="BIO" width="36" height="36">
-                  <img src="assets/catalogue-certificate-organic.png" alt="ORGANIC" width="36" height="36">
-                  <span>Знаки для согласования</span>
-                </div>
-              </div>
-              <button class="shop-banner-action" type="button" disabled>Перейти в магазин <span aria-hidden="true">→</span></button>
-            </div>
-          </article>
+          </section>
         </div>
       </div>
     </section>
   </main>
-  <div class="page-end" id="contacts">
-    <section class="farm-visit" aria-labelledby="visit-title">
-      <h2 id="visit-title">Убедитесь в чистоте сами</h2>
-      <p class="farm-visit-note">Мы вас ждём на дегустацию и экскурсию.</p>
+  <div class="closing-screen" id="contacts">
+    <section class="closing-visit" aria-labelledby="visit-title">
+      <h2 id="visit-title">Можно ли в этом убедиться?</h2>
+      <p class="closing-invitation" aria-describedby="reservation-note">Мы вас ждём на дегустацию и экскурсию.<sup aria-hidden="true">*</sup></p>
       <address>Тверская область, д. Рогово, ул. Центральная, 38</address>
-      <a class="shop-banner-action" href="https://yandex.ru/maps/?text=%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%B4.%20%D0%A0%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%2C%20%D1%83%D0%BB.%20%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2C%2038">Открыть на карте <span aria-hidden="true">↗</span></a>
+      <a href="https://yandex.ru/maps/?text=%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%B4.%20%D0%A0%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%2C%20%D1%83%D0%BB.%20%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%2C%2038">Открыть на карте <span aria-hidden="true">→</span></a>
     </section>
-  <footer class="site-footer">
-    <ul>
-      <li>Политика конфиденциальности</li>
-      <li>Условия использования сайта</li>
-      <li>Условия заказа</li>
-    </ul>
-  </footer>
+    <section class="closing-sales" aria-labelledby="sales-title">
+      <h2 id="sales-title">Где можно купить нашу говядину?</h2>
+      <p><span>Авторизованные места продаж нашей говядины</span> <span aria-hidden="true">→</span></p>
+    </section>
+    <p class="closing-reservation" id="reservation-note">* Предварительная бронь обязательна по телефону: +7 (123) 123-45-67.</p>
+    <footer class="site-footer">
+      <ul>
+        <li>Политика конфиденциальности</li>
+        <li>Условия использования сайта</li>
+        <li>Условия заказа</li>
+      </ul>
+    </footer>
   </div>
 </body>
 </html>

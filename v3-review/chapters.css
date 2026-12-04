@@ -20,6 +20,13 @@
 }
 
 .chapter-banner h2 { max-width: 940px; text-wrap: balance; }
+.chapter-selection p {
+  max-width: 52ch;
+  margin: 0;
+  font-size: clamp(17px, 1.65vw, 24px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
 .chapter-number strong { display: block; font-size: 2em; font-weight: 500; }
 .chapter-number p { margin: 0; color: #515447; }
 .chapter-number span { margin-left: 20px; padding-left: 20px; border-left: 1px solid #babaae; }
@@ -61,12 +68,119 @@
 .chapter-copy .chapter-category { color: #62674f; font-size: 14px; }
 .chapter-copy .shop-banner-action { color: #3f4036; border-color: #88877b; font-size: 17px; }
 
+@font-face { font-family: 'Cormorant Garamond'; src: url('assets/cormorant-garamond-semibold-italic.ttf') format('truetype'); font-style: italic; font-weight: 600; font-display: swap; }
+
+.chapter-hero .hero-nav {
+  position: absolute;
+  z-index: 3;
+  top: clamp(14px, 2.5vw, 36px);
+  right: 4%;
+  display: flex;
+  gap: clamp(12px, 2vw, 30px);
+  color: #fff;
+  font: 600 clamp(14px, 1.2vw, 18px)/1.3 "Cormorant Garamond", Georgia, serif;
+  text-shadow: 0 1px 5px #12180e;
+}
+.hero-nav a {
+  padding: .35em .2em;
+  color: inherit;
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+  white-space: nowrap;
+}
+.hero-nav a:hover { text-decoration-line: underline; }
+.hero-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.pasture-hero-line-break { display: none; }
+.pasture-hero-description {
+  display: block;
+  margin-top: .65em;
+  font: normal 400 .85em/1.25 Georgia, serif;
+}
+.pasture-hero-name {
+  display: block;
+  margin-bottom: .35em;
+}
+.pasture-hero-claims {
+  justify-content: center;
+  gap: clamp(8px, 1vw, 15px);
+  margin: .9em 0 0;
+  padding: 0;
+  list-style: none;
+  color: inherit;
+  font: 700 11px/1.05 Manrope, Arial, sans-serif;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.pasture-hero-claims:not([hidden]) { display: flex; }
+.pasture-hero-claims li {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 26px auto;
+  align-content: center;
+  justify-items: center;
+  align-items: center;
+  gap: 3px;
+  width: 68px;
+  height: 68px;
+  padding: 5px;
+  border: 1px solid #e0dfc5;
+  border-radius: 50%;
+  background: #f3efdc;
+  color: #34452b;
+  text-align: center;
+  text-shadow: none;
+  box-shadow: 0 2px 8px #17211440;
+}
+.pasture-hero-claims li::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #8b966f;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.pasture-hero-claims li.claim-reference {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.pasture-hero-claims li.claim-reference::after { content: none; }
+.claim-reference img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.claim-grain {
+  width: 19px;
+  height: 23px;
+  background:
+    linear-gradient(105deg, transparent 47%, #52643d 48% 53%, transparent 54%) center / 12px 19px no-repeat,
+    radial-gradient(ellipse at center, #52643d 64%, transparent 71%) 8px 1px / 4px 7px no-repeat,
+    radial-gradient(ellipse at center, #52643d 64%, transparent 71%) 3px 7px / 6px 4px no-repeat,
+    radial-gradient(ellipse at center, #52643d 64%, transparent 71%) 10px 10px / 6px 4px no-repeat;
+  transform: rotate(14deg);
+}
+@media (max-width: 720px) {
+  .chapter-hero .hero-nav { flex-direction: column; gap: 4px; text-align: right; }
+}
+
 /* Keep the pasture closer to the softer tones of the hay photograph. */
 .chapter-hero.coat-hero::before {
   filter: saturate(.76) brightness(.94);
 }
 
 @media (width > 720px) {
+  .pasture-hero-line-break { display: initial; }
+  .pasture-hero-name { margin-bottom: 1.45em; }
+  .chapter-hero .pasture-hero-claims {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 3%;
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 1px 5px #12180e, 0 1px 2px #12180e;
+  }
+
   .chapter-hero.coat-hero {
     --photo-inset: 4%;
     container-type: inline-size;
@@ -103,26 +217,28 @@
 
   .chapter-hero .pasture-hero-copy h1 {
     position: absolute;
-    top: calc(16% + min(.7cqw, 1.1svh));
-    inset-inline: 18%;
+    top: 16%;
+    inset-inline: 9%;
     margin-inline: auto;
     text-align: center;
-    max-width: 29.5ch;
-    font-size: min(3.35cqw, 5.55svh);
-    line-height: 1.02;
-    text-wrap: balance;
+    max-width: none;
+    font: 500 var(--rogovo-heading-size)/1.2 DINish, Manrope, sans-serif;
+    -webkit-text-stroke: .02857em currentColor;
     text-shadow: 0 2px 12px #171e13;
   }
 
   .chapter-hero .pasture-hero-note {
     position: absolute;
-    bottom: 6%;
+    bottom: max(12.2%, 94px);
     inset-inline: 9%;
     max-width: 46ch;
     margin: 0 auto;
     text-align: center;
-    font-size: min(1.55cqw, 2.65svh);
     text-shadow: 0 1px 5px #12180e, 0 1px 2px #12180e;
+  }
+
+  .chapter-hero .pasture-hero-description {
+    font: 400 min(1.3vw, 2.31svh)/1.2 Manrope, sans-serif;
   }
 }
 
@@ -154,10 +270,14 @@
 }
 
 .chapter-frames.sequence.is-cinematic {
-  height: 535svh;
+  height: 607.5svh;
 }
 
-.product-frames.sequence.is-cinematic { height: 607.5svh; }
+.product-frames.sequence.is-cinematic { height: 462.5svh; }
+
+.chapter-frames.is-cinematic:not(.is-mobile-cinematic) .scene > * {
+  opacity: var(--chapter-content-opacity, 1);
+}
 
 @media (max-width: 720px) {
   .chapter-frames.sequence.is-mobile-cinematic {
@@ -165,11 +285,54 @@
   }
 
   .chapter-frames.sequence.is-mobile-cinematic::after {
-    height: 367.5svh;
+    height: 428.75svh;
   }
 
-  .product-frames.sequence.is-mobile-cinematic::after { height: 428.75svh; }
+  .product-frames.sequence.is-mobile-cinematic::after { height: 183.75svh; }
 }
+.farm-hay-photo {
+  position: relative;
+  align-self: stretch;
+  margin: 0;
+}
+.farm-hay-photo > img:first-child {
+  display: block;
+  width: 100%;
+  height: 86svh;
+  object-fit: cover;
+}
+.farm-hay .chapter-copy { display: grid; align-content: start; gap: clamp(12px, 3svh, 24px); }
+.farm-hay .chapter-copy h2 { font-size: clamp(36px, 3.5vw, 56px); }
+.farm-hay .chapter-copy p { margin: 0; }
+.farm-hay .farm-hay-kicker { color: #62645a; font-size: 13px; }
+.farm-hay .farm-hay-distance {
+  margin-block: clamp(10px, 4svh, 36px);
+  font-size: clamp(14px, 1.05vw, 16px);
+}
+.farm-hay-note { display: grid; gap: clamp(12px, 4svh, 34px); }
+.farm-hay-note::before, .farm-hay-note::after {
+  content: "";
+  width: 38%;
+  height: 1px;
+  margin-inline: auto;
+  background: #655f54;
+}
+@media (min-width: 721px) {
+  .chapter-spread.farm-hay { grid-template-columns: minmax(0, 39fr) minmax(0, 61fr); }
+  .farm-hay-photo { grid-column: 2; grid-row: 1; }
+  .farm-hay .chapter-copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    padding-block-start: 4svh;
+  }
+  .farm-hay-kicker { padding-bottom: clamp(16px, 7svh, 68px); }
+  .chapter-frames.is-cinematic .farm-hay-photo > img:first-child { height: 100svh; }
+}
+@media (max-width: 720px) {
+  .farm-hay-photo > img:first-child { height: auto; aspect-ratio: 4 / 3; }
+}
+
 .chapter-story .chapter-copy {
   --breed-title: clamp(36px, 3.5vw, 56px);
   --breed-description: clamp(15px, 1.25vw, 19px);
@@ -216,18 +379,45 @@
   filter: saturate(.78) sepia(.07) brightness(.93);
 }
 
-.chapter-loader-photo img {
-  object-position: 45% center;
-  filter: brightness(1.14) contrast(.94) saturate(.88);
+.chapter-frames :is(#kalmyk, #angus, #breed-result) .chapter-copy {
+  grid-template-rows: none;
+}
+.chapter-frames :is(#kalmyk, #angus, #breed-result) .chapter-note {
+  font-size: clamp(16px, 1.45vw, 22px);
 }
 
-.chapter-loader-photo::after {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 34%;
-  background: linear-gradient(to bottom, rgba(237, 244, 249, .48), rgba(237, 244, 249, .23) 50%, transparent);
-  content: "";
-  pointer-events: none;
+@media (min-width: 721px) {
+  .chapter-spread#kalmyk { grid-template-columns: minmax(0, 39fr) minmax(0, 61fr); }
+  #kalmyk > img { grid-area: 1 / 2; }
+  #kalmyk > .chapter-copy { grid-area: 1 / 1; }
+  .chapter-spread#angus { grid-template-columns: minmax(0, 61fr) minmax(0, 39fr); }
+  .chapter-frames.is-cinematic :is(#kalmyk, #angus) .chapter-copy {
+    padding-block-start: clamp(48px, 14svh, 128px);
+  }
+
+  .chapter-spread#breed-result {
+    grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
+  }
+
+  #breed-result > .chapter-story-photo {
+    grid-area: 1 / 2;
+    display: grid;
+    align-items: center;
+  }
+
+  .chapter-frames #breed-result .chapter-story-photo img {
+    height: auto;
+    max-height: 100svh;
+    object-fit: contain;
+    transform: none;
+  }
+
+  .chapter-frames #breed-result .chapter-copy {
+    grid-area: 1 / 1;
+    align-self: center;
+    min-width: 0;
+    padding: clamp(20px, 4svh, 40px) 8%;
+  }
 }
 
 .chapter-story-photo {
@@ -323,6 +513,121 @@
   color: inherit;
 }
 
+.origin .origin-copy.flight-copy {
+  display: grid;
+  justify-items: center;
+  gap: clamp(18px, 4svh, 36px);
+}
+.origin .flight-copy .flight-line {
+  width: min(100%, 34ch);
+  margin: 0;
+  font: 500 clamp(25px, 3.5vw, 52px)/1.13 "Cormorant Garamond", Cormorant, Georgia, serif;
+  text-wrap: balance;
+}
+.origin.flight-cinematic .flight-copy .flight-line { grid-area: 1 / 1; }
+.origin.flight-cinematic .flight-line:first-child { opacity: var(--flight-first, 1); }
+.origin.flight-cinematic .flight-line:last-child { opacity: var(--flight-second, 0); }
+
+.scene.meat-portrait {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 24px 5%;
+  background: #fff;
+  color: #fffaf2;
+}
+.meat-portrait-sidebar { display: contents; }
+.meat-portrait .meat-shop-action { display: none; }
+.meat-shop-action > span { display: inline-block; }
+.meat-portrait > img, .meat-portrait #meat-portrait-title { grid-area: 1 / 1; }
+.meat-portrait > img {
+  display: block;
+  width: min(100%, 1180px);
+  height: min(78svh, 720px);
+  object-fit: contain;
+}
+.meat-portrait #meat-portrait-title {
+  position: relative;
+  margin: 0;
+  color: #fffaf2;
+  letter-spacing: normal;
+  font: 600 clamp(16px, min(3.7vw, 5.7svh), 57px)/1.12 Cormorant, Georgia, serif;
+  text-align: center;
+  text-shadow: 0 1px 3px #421b17, 0 2px 6px #421b1770;
+}
+
+.chapter-frames .beef-passport {
+  position: relative;
+  display: block;
+  min-height: 100svh;
+  background: #fff;
+  color: #161616;
+}
+.beef-passport-brand {
+  position: absolute;
+  top: 64%;
+  right: 17.5%;
+  width: min(11.5vw, 22svh, 185px);
+  height: auto;
+}
+.beef-passport .beef-passport-copy {
+  position: absolute;
+  top: 34%;
+  inset-inline: 7%;
+  text-align: center;
+}
+.beef-passport .beef-passport-copy h2 {
+  margin: 0;
+  color: #161616;
+  font: 750 clamp(24px, min(2.25vw, 4.1svh), 44px)/1.15 Manrope, Arial, sans-serif;
+  letter-spacing: -.025em;
+}
+.beef-passport-copy p {
+  max-width: 64ch;
+  margin: clamp(15px, 4.6svh, 46px) auto 0;
+  color: #161616;
+  font: 400 clamp(15px, min(1.45vw, 2.7svh), 27px)/1.35 Manrope, Arial, sans-serif;
+  text-wrap: balance;
+}
+
+.beef-passport-seals {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+}
+.beef-passport-seals {
+  right: 9%;
+  bottom: 3%;
+  gap: clamp(9px, 1.4vw, 24px);
+  text-align: center;
+}
+.beef-passport-seals figure { margin: 0; }
+.beef-passport-seals img {
+  display: block;
+  width: min(6vw, 9.5svh, 90px);
+  height: auto;
+  margin: 0 auto 4px;
+}
+.beef-passport-seals figcaption {
+  color: #161616;
+  font: var(--rogovo-caption);
+}
+@media (max-width: 720px) {
+  .chapter-frames .beef-passport {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 22px;
+    padding: 32px 7%;
+  }
+  .beef-passport-brand, .beef-passport .beef-passport-copy,
+  .beef-passport-seals { position: static; transform: none; }
+  .beef-passport-brand { width: 110px; justify-self: start; }
+  .beef-passport-copy p { margin-top: 10px; }
+  .beef-passport-seals { justify-self: end; }
+  .beef-passport-seals img { width: 36px; }
+}
+
 .product-frames .chapter-product > img {
   justify-self: center;
   align-self: center;
@@ -411,3 +716,1374 @@
   }
 }
 
+.pdf-line-break { display: none; }
+
+@media (min-width: 900px) {
+  .pdf-line-break { display: initial; }
+  :is(#farm-chapter, #origin, #products) {
+    --pdf-font: Manrope, Arial, sans-serif;
+  }
+  #farm-chapter .chapter-banner h2,
+  #origin .flight-copy .flight-line {
+    font: 750 var(--rogovo-heading-size)/1.15 var(--pdf-font);
+    letter-spacing: -.025em;
+  }
+  #farm-chapter .chapter-banner h2,
+  #origin .flight-copy .flight-line {
+    width: auto;
+    max-width: none;
+    white-space: nowrap;
+  }
+  #farm-chapter .chapter-selection p {
+    max-width: none;
+    font: 400 clamp(15px, min(1.65vw, 2.9svh), 28px)/1.33 var(--pdf-font);
+    white-space: nowrap;
+  }
+  #farm-chapter :is(.farm-hay, #kalmyk, #angus, #breed-result) .chapter-copy h2 {
+    font: 500 var(--rogovo-heading-size)/1.16 DINish, Manrope, sans-serif;
+    -webkit-text-stroke: .02857em currentColor;
+    letter-spacing: -.025em;
+  }
+  #farm-chapter :is(.farm-hay, #kalmyk, #angus, #breed-result) .chapter-copy h2 + p {
+    color: #686861;
+    font: var(--rogovo-spread-copy);
+    white-space: nowrap;
+  }
+  #farm-chapter :is(.farm-hay-note, .chapter-note) {
+    color: #242421;
+    font: var(--rogovo-spread-note);
+    white-space: nowrap;
+  }
+  #farm-chapter .farm-hay-note { display: block; }
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-note::before,
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-note::after {
+    content: "";
+    display: block;
+    width: 42%;
+    height: 1px;
+    margin-inline: auto;
+    background: var(--spread-rule-color);
+  }
+  #farm-chapter :is(.farm-hay-note, .chapter-note)::before {
+    display: block;
+    margin-bottom: clamp(12px, 3.5svh, 29px);
+  }
+  #farm-chapter :is(.farm-hay-note, .chapter-note)::after {
+    display: block;
+    margin-top: clamp(12px, 3.5svh, 29px);
+  }
+  #farm-chapter #breed-result .chapter-copy {
+    text-align: left;
+  }
+
+  #products .meat-portrait {
+    grid-template-areas: "title" "photo";
+    align-content: center;
+    padding-block-start: calc(clamp(42px, 6svh, 57px) + 5svh);
+    row-gap: clamp(12px, 2.4svh, 26px);
+  }
+
+  #products .meat-portrait > img {
+    grid-area: photo;
+    width: min(100%, 108svh);
+    height: min(67svh, calc(100svh - 185px));
+    transform: none;
+  }
+
+  #products #meat-portrait-title {
+    grid-area: title;
+    color: #292722;
+    text-shadow: none;
+    white-space: nowrap;
+  }
+  #products .chapter-number {
+    gap: min(3.55vw, 6.31svh);
+  }
+
+  #products .meat-portrait-sidebar {
+    position: absolute;
+    inset-block: clamp(15px, 3svh, 34px) 3%;
+    right: 9%;
+    display: grid;
+    align-content: space-between;
+    justify-items: center;
+  }
+
+  #products .meat-portrait-sidebar .beef-passport-seals {
+    position: static;
+  }
+
+
+  #products .meat-shop-action {
+    display: inline-flex;
+    min-height: 0;
+    padding: 0;
+    border-bottom: 0;
+    color: #292722;
+    font: 600 18px/1.2 Manrope, sans-serif;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .3em;
+  }
+
+  #products #meat-portrait-title,
+  #products .chapter-number h2 {
+    font: 500 var(--rogovo-expanded-heading-size)/1 DINish, Manrope, sans-serif;
+    -webkit-text-stroke: .02857em currentColor;
+    letter-spacing: normal;
+  }
+
+  #products .chapter-number strong {
+    display: inline;
+    font-size: min(4.1625vw, 7.4svh);
+    font-weight: inherit;
+  }
+
+  #products .chapter-number > p {
+    font: 400 min(1.4625vw, 2.6svh)/1.2 Manrope, sans-serif;
+  }
+
+  #products .chapter-number > p span {
+    margin-inline-start: .55em;
+    padding-inline-start: .55em;
+  }
+  #products .beef-passport-copy h2 {
+    font: 500 var(--rogovo-expanded-heading-size)/1.15 DINish, Manrope, sans-serif;
+    -webkit-text-stroke: .02857em currentColor;
+    letter-spacing: normal;
+  }
+
+  #products .beef-passport-copy p {
+    max-width: none;
+    font: var(--rogovo-banner-copy);
+    white-space: nowrap;
+  }
+}
+
+.breed-kicker, .breed-caption { display: none; }
+
+@media (min-width: 900px) {
+  #farm-chapter .breed-kicker,
+  #farm-chapter .breed-caption {
+    display: block;
+    margin: 0;
+    color: #777770;
+    font: var(--rogovo-caption);
+  }
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-copy {
+    --breed-copy-start: 6%;
+    --breed-copy-end: 5%;
+    position: relative;
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-copy > :is(h2, h2 + p, .chapter-note) {
+    position: absolute;
+    inset-inline: var(--breed-copy-start) var(--breed-copy-end);
+    margin: 0;
+  }
+
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-copy > h2 { top: var(--spread-heading-top); }
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-copy > h2 + p { top: var(--spread-description-top); }
+
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-copy > .chapter-note {
+    inset-block: var(--spread-note-inset);
+    inset-inline: var(--spread-note-inline);
+    display: block;
+    align-content: center;
+    text-align: center;
+  }
+
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-note::before,
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-note::after {
+    position: absolute;
+    inset-inline: 0;
+    width: var(--spread-rule-width);
+    margin: 0 auto;
+  }
+
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-note::before { top: 0; }
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-note::after {
+    bottom: 0;
+    /* Keep the same pixel offset as the upper line on fractional panel heights. */
+    top: var(--spread-lower-rule-top);
+  }
+  #farm-chapter :is(#kalmyk, #angus) .breed-kicker {
+    position: absolute;
+    top: 3.5%;
+    left: 8%;
+  }
+  #farm-chapter :is(#kalmyk, #angus) .breed-caption {
+    position: absolute;
+    bottom: 2.5%;
+    inset-inline: 7%;
+    text-align: center;
+  }
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-copy > .chapter-note {
+    max-width: 100%;
+    font: var(--rogovo-spread-note);
+    white-space: normal;
+  }
+  #farm-chapter #breed-result .breed-caption {
+    position: absolute;
+  }
+
+  #farm-chapter #breed-result .breed-caption:not(:last-child) {
+    top: 3.5%;
+    inset-inline-start: 8%;
+  }
+
+  #farm-chapter #breed-result .breed-caption:last-child {
+    bottom: 2.5%;
+    inset-inline: 7%;
+    text-align: center;
+  }
+
+  #farm-chapter #breed-result .chapter-copy > .chapter-note {
+    white-space: nowrap;
+  }
+}
+
+:root {
+  --rogovo-heading-size: min(2.08125vw, 3.7svh);
+  --rogovo-expanded-heading-size: calc(var(--rogovo-heading-size) * 1.08);
+  --rogovo-banner-copy: 400 min(1.569375vw, 2.79svh)/1.2903 Manrope, sans-serif;
+  --rogovo-spread-copy-size: clamp(9px, min(1.02vw, 1.82svh), 19px);
+  --rogovo-spread-copy: 400 var(--rogovo-spread-copy-size)/1.22 Manrope, sans-serif;
+  --rogovo-spread-note: 500 var(--rogovo-spread-copy-size)/1.3 Manrope, sans-serif;
+  --rogovo-caption-size: clamp(9px, min(.79vw, 1.4svh), 14px);
+  --rogovo-caption: 400 var(--rogovo-caption-size)/1.3 Manrope, sans-serif;
+  --rogovo-contact-copy: 400 clamp(16px, 1.12vw, 20px)/1.2 Manrope, sans-serif;
+  --rogovo-menu-size: clamp(14px, .94vw, 17px);
+}
+
+@font-face {
+  font-family: DINish;
+  src: url("assets/DINish-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@media (width > 720px) {
+  #farm-chapter .chapter-banner :is(#approach, #grass-fed-intro, #farm-selection-title, #calf-selection-title) {
+    font: 500 var(--rogovo-expanded-heading-size)/1.2 DINish, Manrope, sans-serif;
+    -webkit-text-stroke: .02857em currentColor;
+    letter-spacing: normal;
+    white-space: nowrap;
+  }
+
+  #origin .flight-copy .flight-line {
+    font-family: DINish, Manrope, sans-serif;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: normal;
+    -webkit-text-stroke: .02857em currentColor;
+  }
+
+  #farm-chapter .chapter-banner.chapter-selection p {
+    font: var(--rogovo-banner-copy);
+    white-space: nowrap;
+  }
+
+  #farm-chapter .chapter-banner.chapter-selection p .pdf-line-break {
+    display: initial;
+  }
+}
+
+@media (min-width: 721px) {
+  #farm-chapter {
+    --spread-heading-top: 19.3%;
+    --spread-description-top: 28.6%;
+    --spread-note-inset: 57.4% 26.2%;
+    --spread-note-inline: 13%;
+    --spread-rule-width: 39%;
+    --spread-rule-color: #786f61;
+    --spread-lower-rule-top: round(nearest, calc(100% - 1px), 1px);
+  }
+
+  #farm-chapter .farm-hay .chapter-copy {
+    --hay-copy-offset: 4.2%;
+    position: relative;
+    align-self: stretch;
+  }
+
+  #farm-chapter .farm-hay .chapter-copy > :is(h2, p) {
+    position: absolute;
+    inset-inline: 5.5%;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+  }
+
+  #farm-chapter .farm-hay .farm-hay-kicker {
+    top: 3.5%;
+    font: var(--rogovo-caption);
+  }
+
+  #farm-chapter .farm-hay .chapter-copy h2 {
+    top: calc(var(--spread-heading-top) + var(--hay-copy-offset));
+    font: 500 var(--rogovo-heading-size)/1.15 DINish, Manrope, sans-serif;
+    -webkit-text-stroke: .02857em currentColor;
+  }
+
+  #farm-chapter .farm-hay .chapter-copy h2 + p {
+    top: calc(var(--spread-description-top) + var(--hay-copy-offset));
+    font: var(--rogovo-spread-copy);
+  }
+
+  #farm-chapter .farm-hay .farm-hay-note {
+    inset-block: var(--spread-note-inset);
+    display: block;
+    align-content: center;
+    font: var(--rogovo-spread-note);
+  }
+
+  #farm-chapter .farm-hay .farm-hay-note::before,
+  #farm-chapter .farm-hay .farm-hay-note::after {
+    position: absolute;
+    inset-inline: 0;
+    width: var(--spread-rule-width);
+    margin: 0 auto;
+    background: var(--spread-rule-color);
+  }
+
+  #farm-chapter .farm-hay .farm-hay-note::before { top: 0; }
+  #farm-chapter .farm-hay .farm-hay-note::after {
+    bottom: 0;
+    top: var(--spread-lower-rule-top);
+  }
+
+  #farm-chapter .farm-hay .farm-hay-distance {
+    bottom: 2.5%;
+    font: var(--rogovo-caption);
+  }
+}
+
+.farm-visit-group { display: contents; }
+
+@media (min-width: 900px) {
+  #contacts .farm-visit {
+    gap: clamp(32px, 6svh, 64px);
+  }
+
+  #contacts .farm-visit-group {
+    display: grid;
+    justify-items: center;
+  }
+
+  #contacts .farm-visit-invitation { gap: clamp(10px, 1.7svh, 18px); }
+
+  #contacts .farm-visit :is(.farm-visit-note, address) {
+    margin: 0;
+  }
+
+  #contacts .farm-visit h2 {
+    font: 500 var(--rogovo-heading-size)/1.2 DINish, Manrope, sans-serif;
+    letter-spacing: normal;
+    -webkit-text-stroke: .02857em currentColor;
+  }
+
+  #contacts .farm-visit-note {
+    font: var(--rogovo-banner-copy);
+  }
+
+  #contacts .farm-visit address {
+    font: var(--rogovo-contact-copy);
+  }
+
+  #contacts .farm-visit :is(.farm-visit-note, address, .shop-banner-action),
+  #contacts .site-footer {
+    font-family: Manrope, sans-serif;
+  }
+}
+
+@media (min-width: 900px) {
+  .chapter-hero .hero-nav a,
+  #contacts .farm-visit .shop-banner-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 .15em;
+    border-bottom: 1px solid #fffaf28c;
+    color: #fffaf2;
+    font: var(--rogovo-contact-copy);
+    text-decoration: none;
+  }
+
+  .chapter-hero .hero-nav { gap: clamp(12px, 1.55vw, 24px); }
+  .chapter-hero .hero-nav a { font-size: var(--rogovo-menu-size); }
+
+  .chapter-hero .hero-nav a:is(:hover, :focus-visible),
+  #contacts .farm-visit .shop-banner-action:is(:hover, :focus-visible) {
+    border-bottom-color: currentColor;
+  }
+
+  .chapter-hero .hero-nav a:focus-visible,
+  #contacts .farm-visit .shop-banner-action:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@media (min-width: 900px) {
+  #farm-chapter :is(.farm-hay, #kalmyk, #angus, #breed-result) {
+    --photo-spread-text-scale: 1.08;
+  }
+
+  #farm-chapter :is(.farm-hay, #kalmyk, #angus, #breed-result) .chapter-copy > h2 {
+    font-size: var(--rogovo-expanded-heading-size);
+  }
+
+  #farm-chapter :is(.farm-hay, #kalmyk, #angus, #breed-result) .chapter-copy > :is(h2 + p, .chapter-note, .farm-hay-note) {
+    font-size: calc(var(--rogovo-spread-copy-size) * var(--photo-spread-text-scale));
+  }
+
+  #farm-chapter :is(#kalmyk, #angus, #breed-result) .chapter-copy > .chapter-note {
+    inset-inline: 9%;
+  }
+
+  #farm-chapter :is(.farm-hay, #kalmyk, #angus, #breed-result) :is(.chapter-note, .farm-hay-note)::before,
+  #farm-chapter :is(.farm-hay, #kalmyk, #angus, #breed-result) :is(.chapter-note, .farm-hay-note)::after {
+    width: calc(var(--spread-rule-width) * 74 / 82);
+  }
+
+  #farm-chapter :is(.farm-hay, #kalmyk, #angus, #breed-result) :is(.breed-kicker, .breed-caption, .farm-hay-kicker, .farm-hay-distance) {
+    font-size: calc(var(--rogovo-caption-size) * var(--photo-spread-text-scale));
+  }
+}
+
+.product-claims { display: none; }
+
+@media (min-width: 900px) {
+  .chapter-hero .product-claims {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    gap: clamp(7px, .7vw, 12px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    --claim-vein: #fff;
+    color: #294333;
+  }
+
+  .chapter-hero .product-claims {
+    bottom: 2.1%;
+    right: 4%;
+    --claim-vein: #293c2c;
+    color: #fcf0d9;
+  }
+
+  .product-claims li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(59px, 8.35svh, 82px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    font: 500 clamp(10px, 1.45svh, 14px)/1 DINish, Manrope, sans-serif;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .product-claims li::before {
+    position: absolute;
+    inset: 0;
+    border: 1px solid currentColor;
+    border-top-color: transparent;
+    border-radius: inherit;
+    transform: rotate(45deg);
+    content: "";
+  }
+
+
+  @supports (mask-image: radial-gradient(black, transparent)) {
+    .product-claims li::before {
+      border: 0;
+      background: conic-gradient(transparent 0deg 90deg, currentColor 90deg 360deg);
+      mask-image: radial-gradient(
+        circle closest-side at calc(50% + .7px) calc(50% - .7px),
+        transparent calc(100% - 1.2px),
+        #000 calc(100% - .5px)
+      );
+      transform: none;
+    }
+  }
+
+  .chapter-hero .product-claims li { background: #243629d9; }
+
+  .product-claims li > span:not(.product-claim-stacked) {
+    transform: translateY(.6em);
+  }
+
+  .product-claim-stacked {
+    display: grid;
+    justify-items: center;
+    gap: .32em;
+    font-size: .85em;
+  }
+
+  .product-claim-stacked strong {
+    font-size: 1.65em;
+    font-weight: 500;
+  }
+
+  .product-claims i {
+    position: absolute;
+    top: 15%;
+    left: 34%;
+    width: 32%;
+    height: 28%;
+  }
+
+  .product-claims i::before,
+  .product-claims i::after {
+    position: absolute;
+    width: 60%;
+    height: 57%;
+    border-radius: 90% 10% 90% 10%;
+    background: linear-gradient(151deg, transparent 47%, var(--claim-vein) 49% 53%, transparent 55%), currentColor;
+    content: "";
+  }
+
+  .product-claims i::before {
+    top: 11%;
+    right: 0;
+    transform: rotate(-19deg);
+  }
+
+  .product-claims i::after {
+    bottom: 4%;
+    left: 0;
+    transform: scaleX(-1) rotate(-11deg);
+  }
+
+  .product-claims .product-claim-leaf::before {
+    right: 5%;
+    width: 73%;
+    height: 65%;
+  }
+
+  .product-claims .product-claim-leaf::after {
+    left: 7%;
+    width: 47%;
+  }
+
+  .product-claims .product-claim-field::after {
+    bottom: 0;
+    transform: scaleX(-1) rotate(-28deg);
+  }
+}
+
+/* Keep content in normal flow when a full-screen spread cannot comfortably fit. */
+@media (width < 1100px), (height < 660px), (aspect-ratio < 6/5), (aspect-ratio > 47/20), (prefers-reduced-motion: reduce) {
+  :root {
+    --compact-gutter: clamp(18px, 5vw, 56px);
+    --compact-title: clamp(22px, 3vw, 35px);
+    --compact-copy: clamp(15px, 1.7vw, 19px);
+  }
+
+  .chapter-hero.coat-hero {
+    --hero-image-height: min(56.2vw, 62svh);
+    display: block;
+    height: auto;
+    min-height: 0;
+    background: var(--graphite-panel);
+  }
+
+  .chapter-hero.coat-hero::before {
+    inset: 0 0 auto;
+    height: var(--hero-image-height);
+    background-size: auto 100%;
+    background-position: center;
+    mask-image: none;
+  }
+
+  .chapter-hero .coat-logo {
+    top: clamp(12px, 3vw, 26px);
+    left: var(--compact-gutter);
+    width: clamp(80px, 22vw, 155px);
+    height: auto;
+  }
+
+  .chapter-hero .hero-nav {
+    top: clamp(11px, 2.4vw, 24px);
+    right: var(--compact-gutter);
+    max-width: 64%;
+    flex-flow: row wrap;
+    justify-content: flex-end;
+    gap: 4px clamp(9px, 2vw, 22px);
+  }
+
+  .chapter-hero .hero-nav a {
+    min-height: 0;
+    padding: .3em 0;
+    font: 400 clamp(11px, 2vw, 16px)/1.2 Manrope, sans-serif;
+  }
+
+  .chapter-hero .pasture-hero-copy {
+    display: grid;
+    justify-items: center;
+    width: min(100% - 2 * var(--compact-gutter), 760px);
+    margin: 0 auto;
+    padding: calc(var(--hero-image-height) + clamp(22px, 4vw, 40px)) 0 clamp(28px, 5vw, 52px);
+    gap: clamp(16px, 3vw, 27px);
+    color: #fffaf2;
+    text-align: center;
+  }
+
+  .chapter-hero .pasture-hero-copy h1,
+  .chapter-hero .pasture-hero-copy .pasture-hero-note {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .chapter-hero .pasture-hero-copy h1 {
+    font: 500 var(--compact-title)/1.22 DINish, Manrope, sans-serif;
+    text-wrap: balance;
+  }
+
+  .chapter-hero .pasture-hero-name { margin-bottom: .45em; }
+  .chapter-hero .pasture-hero-line-break,
+  #farm-chapter .pdf-line-break,
+  #products .pdf-line-break,
+  #origin .pdf-line-break { display: none; }
+
+  .chapter-hero .pasture-hero-description {
+    margin: 0;
+    color: #fffaf2;
+    font: 400 clamp(13px, 1.6vw, 17px)/1.45 Manrope, sans-serif;
+  }
+
+  .chapter-hero .product-claims {
+    position: static;
+    display: flex;
+    justify-self: end;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    color: #fcf0d9;
+    list-style: none;
+    transform: none;
+  }
+
+  .chapter-hero .product-claims li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(48px, 8vw, 62px);
+    aspect-ratio: 1;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: #243629;
+    font: 500 10px/1 DINish, Manrope, sans-serif;
+    white-space: nowrap;
+  }
+
+  .chapter-hero .product-claims i,
+  .chapter-hero .product-claims li::before { display: none; }
+  .chapter-hero .product-claims li > span { transform: none; }
+  .chapter-hero .product-claim-stacked { display: grid; gap: .2em; text-align: center; }
+
+  :is(#farm-chapter, #products) .chapter-frames .chapter-banner {
+    min-height: 0;
+    gap: clamp(12px, 2vw, 23px);
+    padding: clamp(45px, 10svh, 96px) var(--compact-gutter);
+  }
+
+  #farm-chapter .chapter-banner :is(#approach, #grass-fed-intro, #farm-selection-title, #calf-selection-title),
+  #products :is(#meat-portrait-title, #beef-passport-title) {
+    max-width: 100%;
+    font: 500 var(--compact-title)/1.16 DINish, Manrope, sans-serif;
+    letter-spacing: normal;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  #farm-chapter .chapter-banner.chapter-selection p,
+  #products :is(.chapter-number > p, .beef-passport-copy p),
+  #contacts .farm-visit-note {
+    width: min(100%, 68ch);
+    font: 400 var(--compact-copy)/1.45 Manrope, sans-serif;
+    white-space: normal;
+    text-wrap: pretty;
+  }
+
+  #products .chapter-number strong { display: inline; font-size: 1.65em; font-weight: 500; }
+  #products .chapter-number p span { display: inline-block; margin: 0 0 0 .55em; padding: 0 0 0 .55em; border-inline-start: 1px solid #babaae; }
+
+  #farm-chapter :is(#farm-hay, #kalmyk, #angus, #breed-result).chapter-spread {
+    display: grid;
+    grid-template: auto auto / minmax(0, 1fr);
+    width: 100%;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  #farm-chapter :is(#farm-hay, #kalmyk, #angus, #breed-result) > :is(img, figure, .farm-hay-photo) {
+    grid-area: 1 / 1;
+    width: 100%;
+    margin: 0;
+  }
+
+  #farm-chapter :is(#farm-hay, #kalmyk, #angus, #breed-result) img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(72svh, 630px);
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  #farm-chapter .chapter-spread:is(#farm-hay, #kalmyk, #angus, #breed-result) > .chapter-copy {
+    grid-area: 2 / 1;
+    display: grid;
+    align-content: center;
+    width: min(100%, 760px);
+    min-width: 0;
+    margin-inline: auto;
+    padding: clamp(25px, 5vw, 53px) var(--compact-gutter);
+    gap: clamp(12px, 2vw, 20px);
+    text-align: left;
+  }
+
+  #farm-chapter .chapter-spread:is(#farm-hay, #kalmyk, #angus, #breed-result) .chapter-copy > :is(h2, h2 + p, .farm-hay-note, .chapter-note, .breed-kicker, .breed-caption, .farm-hay-kicker, .farm-hay-distance) {
+    position: static;
+    display: block;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+  }
+
+  #farm-chapter .chapter-spread:is(#farm-hay, #kalmyk, #angus, #breed-result) .chapter-copy h2 {
+    font: 500 var(--compact-title)/1.16 DINish, Manrope, sans-serif;
+  }
+
+  #farm-chapter .chapter-spread:is(#farm-hay, #kalmyk, #angus, #breed-result) .chapter-copy h2 + p {
+    color: #55554f;
+    font: 400 var(--compact-copy)/1.48 Manrope, sans-serif;
+    white-space: normal;
+  }
+
+  #farm-chapter .chapter-spread:is(#farm-hay, #kalmyk, #angus, #breed-result) .chapter-copy > :is(.farm-hay-note, .chapter-note) {
+    margin-block: .35em;
+    font: 500 var(--compact-copy)/1.43 Manrope, sans-serif;
+    white-space: normal;
+    text-align: center;
+  }
+
+  #farm-chapter .chapter-spread#farm-hay > .chapter-copy {
+    text-align: center;
+  }
+
+  #farm-chapter :is(#farm-hay, #kalmyk, #angus, #breed-result) :is(.farm-hay-note, .chapter-note)::before,
+  #farm-chapter :is(#farm-hay, #kalmyk, #angus, #breed-result) :is(.farm-hay-note, .chapter-note)::after {
+    position: static;
+    display: block;
+    width: 32%;
+    height: 1px;
+    margin: .8em auto;
+    background: #786f61;
+    content: "";
+  }
+
+  #farm-chapter :is(#farm-hay, #kalmyk, #angus, #breed-result) :is(.breed-kicker, .breed-caption, .farm-hay-kicker, .farm-hay-distance) {
+    font: 400 clamp(11px, 1.25vw, 14px)/1.36 Manrope, sans-serif;
+  }
+
+  #farm-hay .farm-hay-distance { order: 1; }
+
+  #origin .origin-panel { grid-template-rows: auto auto; min-height: 0; }
+  #origin .origin-frame {
+    position: relative;
+    z-index: auto;
+    width: 100%;
+    height: min(56.28vw, 65svh);
+    aspect-ratio: auto;
+  }
+  #origin .origin-art { background-size: contain; }
+  #origin .origin-copy { padding: clamp(26px, 5vw, 52px) var(--compact-gutter); background: var(--graphite-panel); }
+  #origin .flight-copy .flight-line {
+    width: min(100%, 56ch);
+    font: 500 clamp(18px, 2.5vw, 28px)/1.36 DINish, Manrope, sans-serif;
+    letter-spacing: normal;
+    white-space: normal;
+  }
+
+  #products .meat-portrait {
+    min-height: 0;
+    grid-template-areas: "title" "photo" "details";
+    gap: clamp(14px, 3vw, 28px);
+    padding: clamp(35px, 7svh, 65px) var(--compact-gutter);
+  }
+
+  #products #meat-portrait-title { grid-area: title; color: #292722; text-shadow: none; }
+  #products .meat-portrait > img { grid-area: photo; width: min(100%, 780px); height: auto; max-height: 59svh; }
+
+  #products .meat-portrait-sidebar {
+    position: static;
+    display: flex;
+    grid-area: details;
+    width: min(100%, 680px);
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  #products .meat-shop-action {
+    display: inline-flex;
+    padding: 0;
+    border-bottom: 0;
+    color: #292722;
+    font: 600 clamp(16px, 1.7vw, 18px)/1.35 Manrope, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: .24em;
+  }
+
+  #products .beef-passport {
+    display: grid;
+    min-height: 0;
+    justify-items: center;
+    gap: clamp(15px, 3vw, 28px);
+    padding: clamp(35px, 7svh, 65px) var(--compact-gutter);
+  }
+
+  #products .beef-passport {
+    grid-template-rows: calc(clamp(94px, 17vw, 165px) * 195 / 410) auto auto;
+  }
+
+  #products .beef-passport-brand {
+    position: static;
+    grid-row: 3;
+    justify-self: end;
+    margin-inline-end: 9%;
+    width: clamp(72px, 13vw, 125px);
+  }
+
+  #products .beef-passport-copy { position: static; grid-row: 2; width: 100%; }
+  #products .beef-passport-copy p { margin: .9em auto 0; }
+  #products .beef-passport-seals { position: static; gap: 13px; }
+  #products .beef-passport-seals img { width: clamp(38px, 6vw, 65px); }
+
+  #contacts.page-end { min-height: 0; }
+  #contacts .farm-visit {
+    min-height: 0;
+    gap: clamp(25px, 5svh, 46px);
+    padding: clamp(43px, 10svh, 92px) var(--compact-gutter);
+  }
+  #contacts .farm-visit-group { display: grid; justify-items: center; gap: 8px; }
+  #contacts .farm-visit :is(.farm-visit-note, address) { margin: 0; }
+  #contacts .site-footer { padding: 20px var(--compact-gutter); }
+  #contacts .site-footer ul { gap: 8px 18px; }
+
+  @media (min-width: 780px) and (min-aspect-ratio: 6/5) {
+    #farm-chapter :is(#farm-hay, #kalmyk, #angus, #breed-result).chapter-spread {
+      grid-template: auto / repeat(2, minmax(0, 1fr));
+      align-items: center;
+    }
+
+    #farm-chapter :is(#farm-hay, #kalmyk, #breed-result) > :is(img, figure, .farm-hay-photo),
+    #farm-chapter #angus > .chapter-copy { grid-area: 1 / 2; }
+
+    #farm-chapter :is(#farm-hay, #kalmyk, #breed-result) > .chapter-copy { grid-area: 1 / 1; }
+  }
+}
+
+
+.chapter-hero .coat-logo-round {
+  width: clamp(88px, 11vw, 144px);
+  height: auto;
+  filter: none;
+  clip-path: circle(33.5% at 45.9% 49.1%);
+}
+
+@media (max-width: 720px) {
+  .chapter-hero .coat-logo-round { width: clamp(74px, 20vw, 110px); }
+}
+
+
+.chapter-hero .pasture-hero-headline {
+  display: block;
+  font-size: 1.28em;
+  line-height: 1.16;
+}
+
+.chapter-hero .pasture-hero-details {
+  display: block;
+  max-width: 51ch;
+  margin: 1em auto 0;
+  font-size: .88em;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.chapter-hero .pasture-hero-description {
+  font-style: italic;
+  text-wrap: balance;
+}
+
+.calf-chapter {
+  display: grid;
+  justify-items: center;
+  background: #fff;
+  color: #292722;
+}
+
+.calf-photo {
+  width: min(100%, 980px);
+  margin: 0;
+}
+
+.calf-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chapter-frames.is-cinematic .calf-chapter {
+  align-items: center;
+  overflow: hidden;
+}
+
+.chapter-frames.is-cinematic .calf-photo {
+  width: min(78vw, 125svh, 980px);
+}
+
+.chapter-frames.is-cinematic .calf-photo img {
+  max-height: 94svh;
+  object-fit: contain;
+}
+
+.chapter-frames.is-cinematic .calf-banner {
+  position: absolute;
+  inset: 0;
+  transform: translateY(var(--calf-banner-offset, 100%));
+}
+
+.grazing-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(430px, 78svh, 820px);
+  padding: 8%;
+  isolation: isolate;
+  color: #fffdf5;
+  background: #242b21;
+  text-align: center;
+}
+
+.grazing-frame > img,
+.grazing-frame::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.grazing-frame > img {
+  object-fit: cover;
+  z-index: -2;
+}
+
+.chapter-frames.is-cinematic .scene.grazing-frame > img { opacity: 1; }
+
+.grazing-frame::before {
+  z-index: -1;
+  background: linear-gradient(180deg, #12191015 15%, #151b136e 65%, #12191020);
+  content: "";
+}
+
+.grazing-frame > :is(h2, p) {
+  place-self: end center;
+  max-width: min(100%, 42ch);
+  /* Reserve one line so wrapped captions share the same first baseline. */
+  block-size: 1lh;
+  margin: 0 0 7svh;
+  color: inherit;
+  font: 400 clamp(25px, min(3vw, 4.7svh), 46px)/1.2 Prata, serif;
+  text-shadow: 0 2px 12px #111c14;
+  text-wrap: balance;
+  transform: translateY(var(--grazing-copy-offset, 0px));
+}
+
+.grazing-sunrise strong { font-size: 1.25em; font-weight: inherit; line-height: 0; }
+
+.grazing-pasture .grazing-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  justify-content: center;
+  gap: .46em 1.05em;
+}
+
+.grazing-rainbow::before { background: linear-gradient(180deg, transparent 48%, #141a2980); }
+
+@media (max-width: 720px) {
+  .grazing-frame > :is(h2, p) { margin-bottom: max(7svh, 120px); }
+}
+
+.closing-screen {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: clamp(72px, 20svh, 180px);
+  background: var(--graphite-panel);
+  color: var(--graphite-copy);
+  text-align: center;
+  font: 400 13px/1.4 Manrope, Arial, sans-serif;
+}
+
+.chapter-hero .pasture-hero-copy .pasture-hero-note {
+  font-family: "Cormorant Garamond Hero", serif;
+  font-weight: 500;
+}
+
+.closing-screen :is(h2, p, address) { margin: 0; }
+
+.closing-screen h2 {
+  color: var(--graphite-heading);
+  font: 400 clamp(22px, 4vw, 32px)/1.2 Prata, Georgia, serif;
+  text-wrap: balance;
+}
+
+.closing-screen .closing-invitation {
+  margin-top: .5em;
+  font: italic 500 clamp(20px, 3.5vw, 26px)/1.25 "Cormorant Garamond Hero", serif;
+}
+
+.closing-invitation sup { line-height: 0; }
+
+.closing-visit, .closing-sales { padding-inline: 18px; }
+.closing-screen address { margin-top: 1.8em; font-style: normal; }
+
+.closing-visit a {
+  display: inline-block;
+  margin-top: .3em;
+  color: inherit;
+}
+
+.closing-visit a span, .closing-sales p span + span { margin-inline-start: .3em; }
+.closing-sales { margin-top: 3.6em; }
+.closing-screen .closing-sales p { margin-top: 1.55em; font: inherit; }
+.closing-sales p span:first-child { text-decoration: underline; }
+
+.closing-screen .closing-reservation {
+  align-self: flex-end;
+  width: min(25ch, 83%);
+  margin: 4.2em 5% .9em 0;
+  text-align: left;
+  font-size: 10px;
+}
+
+#contacts.closing-screen .site-footer { padding: 1.35em 12px; font-size: 10px; }
+#contacts.closing-screen .site-footer ul { gap: .65em 2.5em; }
+
+@media (min-width: 850px) and (min-height: 600px) and (min-aspect-ratio: 6/5) {
+  .closing-screen {
+    position: relative;
+    min-height: 100svh;
+    padding-top: 0;
+    font-size: clamp(12px, min(.85vw, 1.55svh), 16px);
+  }
+
+  .closing-visit, .closing-sales { position: absolute; inset-inline: 0; }
+  .closing-visit { top: 39.6%; }
+  .closing-sales { top: 66%; margin: 0; }
+
+  .closing-screen h2 { font-size: clamp(24px, min(2.1vw, 3.65svh), 42px); }
+  .closing-screen .closing-invitation { font-size: clamp(21px, min(1.7vw, 3.1svh), 32px); }
+  .closing-screen address { margin-top: 2.45svh; }
+  .closing-screen .closing-sales p { margin-top: 2.8svh; }
+
+  .closing-screen .closing-reservation {
+    position: absolute;
+    right: 4.8%;
+    bottom: 6.6%;
+    width: 31ch;
+    margin: 0;
+    font-size: clamp(10px, min(.66vw, 1.2svh), 13px);
+  }
+
+  #contacts.closing-screen .site-footer {
+    display: grid;
+    align-items: center;
+    min-height: 5.2svh;
+    padding: 0 12px;
+    font-size: clamp(10px, min(.68vw, 1.2svh), 13px);
+  }
+}
+
+@font-face {
+  font-family: Prata;
+  src: url("assets/Prata-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond Hero";
+  src: url("assets/CormorantGaramond-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+.chapter-hero .pasture-hero-copy h1 {
+  font-family: Prata, Georgia, serif;
+  font-weight: 400;
+  -webkit-text-stroke: 0;
+}
+
+.chapter-hero .pasture-hero-description {
+  font-family: "Cormorant Garamond Hero", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(17px, 1.55vw, 25px);
+}
+
+#farm-chapter .chapter-banner :is(#approach, #grass-fed-intro, #farm-selection-title, #calf-selection-title) {
+  font-family: Prata, Georgia, serif;
+  font-size: clamp(25px, min(3vw, 4.7svh), 46px);
+  font-weight: 400;
+  -webkit-text-stroke: 0;
+  white-space: normal;
+}
+
+#farm-chapter .chapter-spread:is(#kalmyk, #angus, #farm-hay) > .chapter-copy {
+  align-self: stretch;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(12px, 2svh, 23px);
+  padding: clamp(20px, 3.4svh, 35px) 8.5%;
+  text-align: center;
+}
+
+#farm-chapter :is(#kalmyk, #angus, #farm-hay) .chapter-copy > :is(.breed-kicker, .breed-caption, .farm-hay-kicker, .farm-hay-distance) {
+  position: static;
+  display: block;
+  padding: 0;
+  margin: 0;
+  color: #777770;
+  font: 400 clamp(11px, 1.5svh, 14px)/1.35 Manrope, sans-serif;
+}
+
+#farm-chapter :is(#kalmyk, #angus, #farm-hay) :is(.breed-caption, .farm-hay-distance) { text-align: center; }
+
+.spread-editorial {
+  align-self: center;
+  display: grid;
+  gap: clamp(20px, calc(5svh - 12px), 38px);
+  min-width: 0;
+}
+
+#farm-chapter :is(#kalmyk, #angus, #farm-hay) .chapter-copy .spread-editorial h2 {
+  margin: 0;
+  font: 400 clamp(25px, min(3vw, 4.7svh), 46px)/1.15 Prata, serif;
+  letter-spacing: normal;
+  -webkit-text-stroke: 0;
+  text-wrap: balance;
+}
+
+#farm-chapter :is(#kalmyk, #angus, #farm-hay) .spread-body p {
+  margin: 0;
+  color: #686861;
+  font: 400 clamp(13px, 1.85svh, 16px)/1.5 Manrope, sans-serif;
+}
+
+#farm-chapter :is(#kalmyk, #angus, #farm-hay) .spread-body p + p { margin-top: .7em; }
+
+#farm-chapter :is(#kalmyk, #angus, #farm-hay) .spread-accent {
+  display: grid;
+  justify-items: center;
+  gap: clamp(9px, 1.5svh, 16px);
+  margin: 0;
+  margin-block-start: clamp(16px, min(2.5vw, 5svh), 48px);
+  color: #242421;
+  text-align: center;
+  text-wrap: balance;
+  font: italic 500 clamp(21px, 3svh, 26px)/1.17 "Cormorant Garamond Hero", serif;
+}
+
+.spread-accent > span {
+  max-width: min(100%, 17em);
+  text-wrap: balance;
+}
+
+.spread-accent::before,
+.spread-accent::after {
+  content: "";
+  width: min(26%, 125px);
+  height: 1px;
+  background: var(--spread-rule-color, #655f54);
+}
+
+@media (max-width: 779px) {
+  #farm-chapter .chapter-spread:is(#kalmyk, #angus, #farm-hay) > .chapter-copy { padding-inline: 7%; }
+}
+
+
+
+#farm-chapter #angus .chapter-copy .spread-editorial h2 {
+  font-size: clamp(24px, min(2.75vw, 4.35svh), 42px);
+}
+
+#angus .spread-editorial h2 span { white-space: nowrap; }
+
+@media (min-width: 1100px) and (min-height: 660px) and (min-aspect-ratio: 6/5) and (max-aspect-ratio: 47/20) and (prefers-reduced-motion: no-preference) {
+  #farm-chapter .spread-editorial {
+    --spread-title-row: calc(2.3 * clamp(25px, min(3vw, 4.7svh), 46px));
+    grid-template-rows: minmax(var(--spread-title-row), auto) auto auto;
+    align-items: start;
+    gap: clamp(30px, 4.4svh, 42px);
+    align-self: stretch;
+    align-content: start;
+    padding-block-start: calc(clamp(12px, calc(23svh - 145px), 125px) + clamp(12px, calc(5vw - 56px), 36px));
+  }
+}
+
+@media (min-width: 1760px) {
+  #farm-chapter .spread-editorial {
+    --spread-title-row: calc(1.15 * clamp(25px, min(3vw, 4.7svh), 46px));
+  }
+}
+
+#farm-chapter .chapter-banner.chapter-selection,
+#products .beef-passport .beef-passport-copy {
+  row-gap: clamp(22px, 3.8svh, 36px);
+}
+
+.chapter-selection h2::before {
+  display: block;
+  width: clamp(52px, 5vw, 76px);
+  height: 1px;
+  margin: 0 auto clamp(19px, 3.2svh, 30px);
+  background: #655f54;
+  opacity: .55;
+  content: "";
+}
+
+.selection-copy {
+  display: grid;
+  justify-items: center;
+  gap: clamp(13px, 2.4svh, 24px);
+  width: min(100%, 780px);
+}
+
+#farm-chapter .chapter-banner.chapter-selection .selection-copy p,
+#products .beef-passport .beef-passport-copy p {
+  width: 100%;
+  max-width: min(100%, 28em);
+  color: #45433e;
+  font: 400 clamp(16px, min(1.53vw, 3.25svh), 22px)/1.55 Manrope, sans-serif;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.selection-copy em {
+  display: block;
+  margin-top: .5em;
+  color: #292722;
+  font: italic 500 clamp(23px, min(2.2vw, 4.6svh), 32px)/1.24 "Cormorant Garamond Hero", serif;
+  text-wrap: balance;
+}
+
+#products #meat-portrait-title {
+  font: 400 clamp(25px, min(3vw, 4.7svh), 46px)/1.15 Prata, serif;
+  -webkit-text-stroke: 0;
+  white-space: normal;
+}
+
+#products #beef-passport-title {
+  font: 400 clamp(25px, min(3vw, 4.7svh), 46px)/1.2 Prata, Georgia, serif;
+  -webkit-text-stroke: 0;
+  text-wrap: balance;
+}
+
+#products .beef-passport .beef-passport-copy {
+  display: grid;
+  justify-items: center;
+  top: 29%;
+}
+
+#products .beef-passport .beef-passport-copy p {
+  margin: 0;
+}
+
+#farm-chapter .chapter-banner :is(#approach, #grass-fed-intro) {
+  max-width: 100%;
+  text-align: center;
+}
+
+#products .meat-portrait .beef-passport-seals img {
+  width: clamp(32px, min(4.2vw, 6.5svh), 60px);
+  filter: saturate(.78);
+}
+
+#products .meat-portrait .beef-passport-seals figcaption {
+  font-size: calc(var(--rogovo-caption-size) * .7);
+}
+
+.chapter-hero .product-claims-art {
+  width: min(90%, clamp(189px, 18.9vw, 306px));
+  height: auto;
+}
+
+.chapter-hero .product-claims-art {
+  position: relative;
+}
+
+.product-claims-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-claims-lettering {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#hero-claim-details,
+.meat-portrait-claims {
+  fill: #fff6da;
+  font: italic 500 174px "Cormorant Garamond Hero", serif;
+  text-anchor: middle;
+  text-shadow: 0 8px 13px #183405;
+}
+
+.claim-bio-word { font-size: 208px; }
+
+@media (min-width: 900px) {
+  .chapter-hero .product-claims-art { position: absolute; }
+}
+
+@media (width < 1100px), (height < 660px), (aspect-ratio < 6/5), (aspect-ratio > 47/20), (prefers-reduced-motion: reduce) {
+  .chapter-hero .product-claims-art { position: relative; }
+}
+
+#products .meat-portrait-claims {
+  display: block;
+  width: clamp(56px, min(6.4vw, 11.4svh), 104px);
+  height: auto;
+}
+
+.meat-portrait-claims > svg {
+  overflow: hidden;
+}
+
+@media (max-width: 1099px), (max-height: 659px), (max-aspect-ratio: 6/5), (min-aspect-ratio: 47/20), (prefers-reduced-motion: reduce) {
+  #products .meat-portrait-claims {
+    width: clamp(52px, 9vw, 80px);
+  }
+}

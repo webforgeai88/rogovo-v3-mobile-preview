@@ -18,12 +18,14 @@
 }
 @font-face {
   font-family: Manrope;
+  font-weight: 200 800;
   src: url(assets/manrope-cyr.woff2) format("woff2");
   font-display: swap;
   unicode-range: U+0400-045F;
 }
 @font-face {
   font-family: Manrope;
+  font-weight: 200 800;
   src: url(assets/manrope-lat.woff2) format("woff2");
   font-display: swap;
   unicode-range: U+0000-00FF, U+2000-206F;
@@ -417,7 +419,7 @@ a.shop-banner-action { cursor: pointer; }
 .pasture-hero-copy .pasture-hero-note {
   max-width: 39ch;
   margin-top: var(--story-note-gap);
-  font: clamp(20px, 1.65vw, 29px)/1.35 "Bad Script", cursive;
+  font: italic 400 clamp(20px, 1.65vw, 29px)/1.35 Georgia, "Times New Roman", serif;
   color: var(--graphite-heading);
 }
 .breeding { justify-items: start; background: var(--approach-paper); }
