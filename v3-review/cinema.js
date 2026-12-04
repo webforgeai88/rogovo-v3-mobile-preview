@@ -42,8 +42,11 @@ function paint() {
 
 function paintSequence({ sequence, stage, scenes, selectionIndex }) {
   const bounds = sequence.getBoundingClientRect();
-  const travel = Math.max(1, bounds.height - stage.clientHeight);
-  const progress = Math.max(0, Math.min(1, (-bounds.top) / travel));
+  const followsFarmChapter = sequence.parentElement.id === 'products'
+    && sequence.parentElement.previousElementSibling === precedingChapter;
+  const intro = followsFarmChapter ? stage.getBoundingClientRect().height : 0;
+  const travel = Math.max(1, bounds.height - stage.clientHeight - intro);
+  const progress = Math.max(0, Math.min(1, (-bounds.top - intro) / travel));
   if (sequence.classList.contains('chapter-frames')) {
     const position = progress * scenes.length;
     const chapterPosition = position + .05;

@@ -275,6 +275,31 @@
 
 .product-frames.sequence.is-cinematic { height: 462.5svh; }
 
+#products:has(.product-frames.is-cinematic) {
+  position: relative;
+  z-index: 1;
+}
+
+main:has(#products .product-frames.is-cinematic) + .closing-reveal {
+  margin-top: -100svh;
+  min-height: 200svh;
+}
+
+main:has(#products .product-frames.is-cinematic) + .closing-reveal > .closing-screen {
+  position: sticky;
+  top: 0;
+  scroll-margin-top: -100svh;
+}
+
+/* The sunrise stays behind the outgoing white chapter during the reveal. */
+#farm-chapter:has(.chapter-frames.is-cinematic) + #products:has(.product-frames.is-cinematic) {
+  margin-top: -100svh;
+}
+
+#farm-chapter:has(.chapter-frames.is-cinematic) + #products .product-frames.is-cinematic {
+  height: 562.5svh;
+}
+
 .chapter-frames.is-cinematic:not(.is-mobile-cinematic) .scene > * {
   opacity: var(--chapter-content-opacity, 1);
 }
